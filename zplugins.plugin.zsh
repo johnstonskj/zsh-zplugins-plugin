@@ -151,6 +151,7 @@ declare -a zplugins_all_modules=( # Note this array is order dependent.
     load
     manager
     paths
+    profile
 )
 declare -a zplugins_only=( "${(z)ZPLUGINS_ONLY_MODULES}" )
 
@@ -159,38 +160,6 @@ for module in ${zplugins_all_modules[@]}; do
         source "${ZPLUGINS[_MODULE_PATH]}/${module}.zsh"
     fi
 done
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)aliases]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/aliases.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)context]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/context.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)env]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/env.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)fields]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/fields.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)load]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/load.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)manager]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/manager.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)paths]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/paths.zsh"
-fi
-
-if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)profile]} -le ${#zplugins_only} ]]; then
-    source "${ZPLUGINS[_MODULE_PATH]}/profile.zsh"
-fi
 
 unset zplugins_only
 
