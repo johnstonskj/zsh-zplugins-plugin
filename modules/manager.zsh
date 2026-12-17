@@ -3,6 +3,13 @@
 # @name Module manager
 # @brief Plugin manager implementation.
 #
+# ### Variables
+#
+# * **ZPLUGINS_USE_AS_MANAGER**: If set to `yes`, `true`, or `1` the plugin
+#     will act as a limited plugin manager.
+#
+
+typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
 
 # @internal
 .zplugins_manager_init() {

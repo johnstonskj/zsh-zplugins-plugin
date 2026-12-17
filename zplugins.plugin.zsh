@@ -92,8 +92,6 @@
 #     of the default (all). For advanced usage only.
 # * **ZPLUGINS_PLUGIN_HOME**: A path to a directory to act as the root for plugin sources
 #     without explicit paths.
-# * **ZPLUGINS_USE_AS_MANAGER**: If set to `yes`, `true`, or `1` the plugin
-#     will act as a limited plugin manager.
 #
 # ### Modules
 #
@@ -124,8 +122,7 @@ ZPLUGINS[_MODULE_PATH]="${ZPLUGINS[_PATH]:h}/modules"
 ZPLUGINS[_LOADED]=" "
 
 typeset -g ZPLUGINS_ONLY_MODULES=${ZPLUGINS_ONLY_MODULES:-}
-typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/plugins}
-typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
+typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/zplugins}
 
 if [[ ! -v zplugins ]]; then
     typeset -ga zplugins=()
@@ -163,38 +160,41 @@ for module in ${zplugins_all_modules[@]}; do
     fi
 done
 
-###################################################################################################
-# @section initialization
-# @description Plugin system initialization.
-#
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)aliases]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/aliases.zsh"
+fi
 
-#
-# Initialize the zplugins plugin, and set the manager flag.
-#
-# @example
-#    ZPLUGINS_PLUGIN_HOME=${XDG_DATA_HOME:-${HOME}/.local/share}/zsh/plugins
-#    source "${ZPLUGINS_PLUGIN_HOME}/zsh-zplugins-plugin/zplugins.plugin.zsh"
-#    @zplugins_init
-#
-# @arg $1 string A boolean to determine whether zplugins acts as the plugin manager.
-#
-# @set ZPLUGINS_USE_AS_MANAGER boolean Will be set to the value of arg-1, or 'no'.
-# @exitcode 0 Initialization was successful
-#
-@zplugins_init() {
-    builtin emulate -L zsh
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)context]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/context.zsh"
+fi
 
-    local as_manager=${1:-${ZPLUGINS_USE_AS_MANAGER}}
-    ZPLUGINS_USE_AS_MANAGER=${as_manager}
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)env]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/env.zsh"
+fi
 
-    # The file is obviously sourced at this point, so go ahead and setup this plugin.
-    # This will call `zplugins_plugin_init`, which in turn will call `.zplugins_manager_init`.
-    .zplugins_plugin_setup zplugins "${ZPLUGINS[_PATH]}"
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)fields]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/fields.zsh"
+fi
 
-    return EC_SUCCESS
-}
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)load]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/load.zsh"
+fi
 
-###################################################################################################
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)manager]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/manager.zsh"
+fi
+
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)paths]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/paths.zsh"
+fi
+
+if [[ ${#zplugins_only} -eq 0 || ${zplugin_sonly[(ie)profile]} -le ${#zplugins_only} ]]; then
+    source "${ZPLUGINS[_MODULE_PATH]}/profile.zsh"
+fi
+
+unset zplugins_only
+
+############################################################################
 # @section lifecycle
 # @description Plugin lifecycle functions.
 #
@@ -203,10 +203,8 @@ done
 zplugins_plugin_init() {
     builtin emulate -L zsh
 
-    # load the plugins required to actually run this thing.
-    .zplugins_load_bootstrap_plugins
+    .zplugins_profile_discovery
 
-    # initialize as plugin manager, IF required.
     .zplugins_manager_init
 
     return EC_SUCCESS
@@ -216,6 +214,7 @@ zplugins_plugin_init() {
 zplugins_plugin_unload() {
     builtin emulate -L zsh
 
+    .zplugins_log_trace zplugins "remove the plugin's global state variable"
     unset ZPLUGINS
 
     return EC_SUCCESS
