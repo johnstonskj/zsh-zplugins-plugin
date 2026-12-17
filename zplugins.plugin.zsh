@@ -122,7 +122,7 @@ ZPLUGINS[_MODULE_PATH]="${ZPLUGINS[_PATH]:h}/modules"
 ZPLUGINS[_LOADED]=" "
 
 typeset -g ZPLUGINS_ONLY_MODULES=${ZPLUGINS_ONLY_MODULES:-}
-typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/zplugins}
+typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/plugins}
 
 if [[ ! -v zplugins ]]; then
     typeset -ga zplugins=()
