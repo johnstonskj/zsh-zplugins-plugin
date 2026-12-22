@@ -8,7 +8,7 @@ src = "src"
 edition = "2024"
 
 [build]
-build-dir = "mdbook"
+build-dir = "build"
 create-missing = true
 
 [output.html]
