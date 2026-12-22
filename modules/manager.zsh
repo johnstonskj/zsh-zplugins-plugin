@@ -27,6 +27,9 @@ typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
         typeset -ga zsh_loaded_plugins=()
         typeset -g PMSPEC="fbis"
     fi
+
+    .zplugins_load_all_from zplugins_bootstrap
+
     # shellcheck disable=SC2086
     return ${EC_SUCCESS}
 }

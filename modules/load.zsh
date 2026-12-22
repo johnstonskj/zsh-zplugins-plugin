@@ -55,12 +55,19 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @see @zplugins_plugin_load
 #
 @zplugins_load_all() {
-    .zplugins_log_info zplugins "loading all plugins from global array 'zplugins': ${zplugins[*]}"
+    .zplugins_load_all_from zplugins
+}
+@zplugins_remember_fn zplugins @zplugins_load_all
+
+# @internal
+.zplugins_load_all_from() { 
+    local array_name="${1}"
+    .zplugins_log_info zplugins "loading all plugins from array '${array_name}'"
 
     local plugin_name plugin_path
     local -a plugin_list
 
-    for plugin_name in ${zplugins[@]}; do
+    for plugin_name in ${(P)array_name[@]}; do
         plugin_path=$(.zplugins_find_load_path ${plugin_name})
         if [[ $? -eq 0 ]]; then
             plugin_list+=( "${plugin_name}=${plugin_path}" )
@@ -72,7 +79,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
     .zplugins_load_all_inner "${plugin_list[*]}"
     return $?
 }
-@zplugins_remember_fn zplugins @zplugins_load_all
+@zplugins_remember_fn zplugins .zplugins_load_all_from
 
 #
 # @description
