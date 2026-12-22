@@ -186,9 +186,9 @@ source "${ZPLUGINS[_MODULE_PATH]}/log.zsh"
         fi
     done
 
-    .zplugins_profile_discovery
-
     .zplugins_manager_actual_init
+
+    .zplugins_profile_discovery
 
     return EC_SUCCESS
 }
