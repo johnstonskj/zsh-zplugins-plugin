@@ -3,7 +3,14 @@ name: mdbook to pages
 on:
   push:
     branches:
-      - master
+      - main
+    paths:
+      - "/build/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "/build/**"
 
 defaults:
   run:
