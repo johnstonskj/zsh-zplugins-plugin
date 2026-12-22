@@ -2,8 +2,11 @@
 
 Zsh plugin to provide standard plugin functionality for plugin development.
 
-[![Shell Workflow](https://github.com/johnstonskj/johnstonskj/zsh-zplugins/actions/workflows/shell.yml/badge.svg)](<https://github.com/johnstonskj/johnstonskj/zsh-zplugins/actions/workflows/shell.yml>)
+[![Apache-2.0 License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![MIT License](https://img.shields.io/badge/license-mit-118811.svg)](https://opensource.org/license/mit)
 [![GitHub stars](https://img.shields.io/github/stars/johnstonskj/zsh-zplugins-plugin.svg)](<https://github.com/johnstonskj/zsh-zplugins-plugin/stargazers>)
+
+[![mdbook to pages](https://github.com/johnstonskj/zsh-zplugins-plugin/actions/workflows/gh-pages.yml/badge.svg)](https://github.com/johnstonskj/zsh-zplugins-plugin/actions/workflows/gh-pages.yml)
 
 Complete Description...
 

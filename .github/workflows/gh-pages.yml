@@ -4,13 +4,10 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "/build/**"
+
   pull_request:
     branches:
       - main
-    paths:
-      - "/build/**"
 
 defaults:
   run:
