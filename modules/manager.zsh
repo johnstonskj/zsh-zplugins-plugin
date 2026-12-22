@@ -12,7 +12,7 @@
 typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
 
 # @internal
-.zplugins_manager_init() {
+.zplugins_manager_actual_init() {
     local as_manager plugin_data plugin_list dir_list dir
 
     if [[ "${ZPLUGINS_USE_AS_MANAGER}" =~ (#i)(true|yes|1) ]]; then
