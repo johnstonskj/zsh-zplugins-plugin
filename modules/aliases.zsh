@@ -10,12 +10,16 @@
 # `@zplugins_define_alias` either during their `_init` function or during plugin
 # sourcing.
 #
+# This allows for safe use of aliases, a useful shell feature, without the need to
+# bloat startup files with a list of definitions.
+#
 
 #
 # @description
 #
 # Define the alias (name and value) and add the alias name to the plugin's context
-# to allow it's removal later.
+# to allow it's removal later. Generally this is called by the plugin's init
+# function.
 #
 # @example 
 #    @zplugins_define_alias shdoc 'shdoc-all'\
@@ -58,13 +62,12 @@
 #
 # @description
 #
-# Remove all aliases remembered for the named plugin. Usually this is only called by
-# the plugin unload function.
+# Remove all aliases remembered for the named plugin. Usually this is called by
+# the plugin's unload function.
 #
 # @arg $1 string The plugin's name.
 #
 # @see @zplugins_define_alias
-# @see [@zplugins_plugin_unload](load.md#zpluginspluginunload)
 #
 @zplugins_unalias_all() {
     builtin emulate -L zsh

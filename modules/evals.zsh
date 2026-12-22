@@ -1,6 +1,6 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
-# @name evals
+# @name Module evals
 # @brief Plugin profile discovery.
 #
 # ### Variables
@@ -52,14 +52,14 @@
 #
 # @arg $1 string The plugin's name.
 #
-@zplugins_plugin_has_deferrd_eval() {
+@zplugins_plugin_has_deferred_eval() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
 
     [ -n "${eval_expression}" ]
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_has_deferrd_eval
+@zplugins_remember_fn zplugins @zplugins_plugin_has_deferred_eval
 
 #
 # @description Returns the plugin's registered deferred evaluation expression.
@@ -67,7 +67,7 @@
 # @arg $1 string The plugin's name.
 # @stdout An eval-able expression.
 #
-@zplugins_deferrd_eval_for_plugin() {
+@zplugins_deferred_eval_for_plugin() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -75,14 +75,14 @@
 
     echo "${eval_expression}"
 }
-@zplugins_remember_fn zplugins @zplugins_deferrd_eval_for_plugin
+@zplugins_remember_fn zplugins @zplugins_deferred_eval_for_plugin
 
 #
 # @description Returns an expression containing all loaded plugin's registered deferred evaluation expression.
 #
 # @stdout An eval-able expression.
 #
-@zplugins_deferrd_eval_for_all_plugins() {
+@zplugins_deferred_eval_for_all_plugins() {
     cat << EOF
 for plugin in $(@zplugins_loaded_plugin_names) ; do
     local eval_expr="\$(@zplugins_deferrd_eval_for_plugin \${plugin})"
@@ -93,4 +93,4 @@ for plugin in $(@zplugins_loaded_plugin_names) ; do
 done
 EOF
 }
-@zplugins_remember_fn zplugins @zplugins_deferrd_eval_for_all_plugins
+@zplugins_remember_fn zplugins @zplugins_deferred_eval_for_all_plugins

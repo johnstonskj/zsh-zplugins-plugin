@@ -1,27 +1,62 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
-# @name profile
+# @name Module profile
 # @brief Plugin profile discovery.
 #
-# ### Variables
+# @description
 #
-# * **ZPLUGINS_PROFILE**: A profile name that can be used to conditionally load modules, 
-#     based on the active profile. Typically 'home', 'work', or 'default'.
+# The profile, specifically, the currently active profile, can be used during
+# load time to determine which plugins to load, and is the preferred mechanism
+# for plugins to determine optional behavior.
+#
+# The profile name, is a string of non-whitespace characters, usually
+# alphanumeric with hyphens and underscores however this is not enforced. The
+# value for this name is determined from the following steps.
+# 
+# <!-- markdownlint-disable MD033 --><ol>
+#   <li>The value of the environment variable <code>${ZPLUGINS_PROFILE}</code></li>
+#   <li>The first <em>term</em> found in one of the following files in order:</li>
+#   <ol>
+#     <li><code>${ZPLUGINS_PLUGIN_HOME}/profile</code></li>
+#     <li><code>$(xdg_config_for zplugins)/profile</code></li>
+#     <li><code>${HOME}/zplugins-profile</code></li>
+#   </ol>
+#   <li>The value 'default'.</li>
+# </ol><!-- markdownlint-enable MD033 -->
+#
+# This module defines the following variables:
+#
+# * **ZPLUGINS_PROFILE**: The profile name that can be used to conditionally
+#   load modules, based on the active profile. Typically 'home', 'work', or
+#   'default'.
 #
 
-typeset -g ZPLUGINS_PROFILE=${ZPLUGINS_PROFILE:-default}
+typeset -g ZPLUGINS_PROFILE
 
 # @internal
 .zplugins_profile_discovery() {
-    if [[ -f "${ZPLUGINS_PLUGIN_HOME}/profile" ]]; then
-        .zplugins_log_trace zplugins "profile file found, reading profile"
-        ZPLUGINS_PROFILE=$(sed -n -E '/[^[:space:]]/ { s/^[[:space:]]*([^[:space:]]+).*/\1/p; q; }' "${ZPLUGINS_PLUGIN_HOME}/profile")
+    if [[ -z "${ZPLUGINS_PROFILE}" ]]; then
+        for profile_file in "${ZPLUGINS_PLUGIN_HOME}/profile" "$(xdg_config_for zplugins)/profile" "${HOME}/zplugins-profile"; do
+            if [[ -f "${profile_file}" ]]; then
+                .zplugins_log_trace zplugins "profile file found, reading '${profile_file}'"
+                ZPLUGINS_PROFILE=$(sed -n -E '/[^[:space:]]/ { s/^[[:space:]]*([^[:space:]]+).*/\1/p; q; }' "${profile_file}")
+                break
+            fi
+        done
+    fi
+    if [[ -z "${ZPLUGINS_PROFILE}" ]]; then
+        ZPLUGINS_PROFILE=default
     fi
     return 0
 }
 @zplugins_remember_fn zplugins .zplugins_profile_discovery
 
 #
+# @description
+#
+# This return the currently active profile name.
+#
+# @noargs
 # @stdout The active profile name.
 #
 @zplugins_active_profile() {

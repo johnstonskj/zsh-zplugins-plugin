@@ -1,8 +1,20 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
-# @name booleans
-# @brief Boolean predicates.
+# @name Module booleans
+# @brief Simple boolean predicates.
 #
+# @description
+#
+# Since boolean types are not present in Zsh, this module uses the typical
+# numeric `1` for true and `0` for false but also extends to textual values
+# to allow for user input.
+# 
+# | Type          | True      | False     |
+# |---------------|-----------|-----------|
+# | Numeric       | `1`       | `0`       |
+# | String        | `true`    | `false`   |
+# | String Input  | `yes`     | `no`      |
+# 
 
 #
 # @description

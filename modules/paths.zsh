@@ -2,9 +2,10 @@
 #
 # @name Module paths
 # @brief Path handing functions.
+#
 
 ###################################################################################################
-# @section plugin
+# @section Plugin Paths
 # @description Plugin directory and file paths.
 
 #
@@ -34,7 +35,7 @@
 @zplugins_remember_fn zplugins @zplugins_plugin_file
 
 ###################################################################################################
-# @section bin-dir
+# @section Binary Paths
 # @description Plugin standard `bin` sub-directory path.
 
 #
@@ -92,7 +93,7 @@
 @zplugins_remember_fn zplugins @zplugins_plugin_bin_dir
 
 ###################################################################################################
-# @section function-dir
+# @section Function Paths
 # @description Plugin standard `functions` sub-directory path.
 
 #
@@ -166,7 +167,7 @@
 @zplugins_remember_fn zplugins @zplugins_plugin_functions_dir
 
 ###################################################################################################
-# @section custom
+# @section Custom Paths
 # @description Plugin custom paths.
 
 #

@@ -3,9 +3,31 @@
 # @name Module context
 # @brief Manage plugin context (Zstyle) data.
 #
+# @description
+#
+# Plugin *context* data, that is the metadata used when loading the plugin,
+# as well as values defined by the plugin such as aliases and functions, are
+# managed using `zstyle`. This provides a hierarchical format where we can
+# store all this information safely.
+# 
+# | Context                 | Style          | Type    | Default   | Comment                                                            |
+# | ----------------------- | ------------   | ------- | --------- | ------------------------------------------------------------------ |
+# |`:zplugins`              | `as-manager`   | boolean | 'no'      | determines if the manager acts as a *full* Zsh plugin manager.     |
+# |`:zplugins:plugins:NAME` | `plugin-dir`   | string  | `${0:h}`  | the directory the plugin is sourced from.                          |
+# |`:zplugins:plugins:NAME` | `plugin-file`  | string  | `${0:t}`  | the file the plugin is sourced from.                               |
+# |`:zplugins:plugins:NAME` | `dependencies` | array   | `()`      | a list of plugin names that NAME depends upon.                     |
+# |`:zplugins:plugins:NAME` | `functions`    | array   | `()`      | a list of all functions defined by the plugin.                     |
+# |`:zplugins:plugins:NAME` | `aliases`      | array   | `()`      | a list of all aliases defined by the plugin.                       |
+# |`:zplugins:plugins:NAME` | `old-VARNAME`  | string  | `''`      | saved value of environment variable named `VARNAME`.               |
+# |`:zplugins:plugins:NAME` | `deferred`     | string  | `''`      | an expression to be `eval`-ed during the last stag of `.zshrc`.    |
+# |`:zplugins:plugins:NAME` | `old-VARNAME`  | string  | `''`      | saved value of environment variable named `VARNAME`.               |
+# |`:zplugins:plugins:NAME` | `path`         | array   | `()`      | a list of additional directories to add to `PATH`.                 |
+#
+# The public functions in this module are mainly accessors for the context
+# properties above.
 #
 # @example
-#    ❯ zstyle -L :zplugins:plugins:bat
+#    $ zstyle -L :zplugins:plugins:bat
 #    zstyle :zplugins:plugins:bat aliases 'cat battail'
 #    zstyle :zplugins:plugins:bat field_@_brief 'Set `bat` as a cat replacement.'
 #    zstyle :zplugins:plugins:bat field_@_license 'MIT AND Apache-2.0'
@@ -25,10 +47,6 @@ ZPLUGINS[_CTX]=":zplugins"
 ZPLUGINS[_PLUGINS_CTX]="${ZPLUGINS[_CTX]}:plugins"
 ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 
-###################################################################################################
-# @name global
-# @description Global context functions.
-
 # @internal
 .zplugins_ctx_get() {
     local style_name="${1}"
@@ -46,10 +64,6 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
     builtin zstyle ${ZPLUGINS[_CTX]} ${style_name} ${style_value}
 }
 @zplugins_remember_fn zplugins .zplugins_ctx_set
-
-###################################################################################################
-# @name plugin
-# @description Plugin-specific context functions.
 
 # @internal
 .zplugins_plugin_ctx_get() {
@@ -74,10 +88,15 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 }
 @zplugins_remember_fn zplugins .zplugins_plugin_ctx_set
 
+###################################################################################################
+# @section Plugin Context
+# @description Plugin-specific context functions.
+
 #
 # @description
 #
 # Return the context path for the named plugin. This is the specific Zstyle
+#
 # @arg $1 string The plugin's name.
 # @stdout The context path for the named plugin.
 #
@@ -90,6 +109,10 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 }
 @zplugins_remember_fn zplugins @zplugins_plugin_context
 
+#
+# @description
+#
+# Return all context data for a specific plugin.
 #
 # @arg $1 string The plugin's name.
 # @stdout The complete context data for the named plugin.

@@ -2,6 +2,12 @@
 
 Plugin dependency management.
 
+## Overview
+
+This module provides for plgins to declare dependencies which should be loaded prior
+to the primary plugin. This list of dependencies is stored in the plugin's context
+with the key `dependencies`.
+
 ## Index
 
 * [@zplugins_declare_plugin_dependencies](#zpluginsdeclareplugindependencies)

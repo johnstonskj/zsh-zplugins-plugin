@@ -1,11 +1,12 @@
 # Module env
 
-Plugin global variable helpers.
+Plugin environment variable helpers.
 
 ## Overview
 
-Normalize the value of the `$0` variable as described in
-[zero-handling](https://wiki.zshell.dev/community/zsh_plugin_standard#zero-handling).
+This module provides the ability for a plugin to safely define global
+environment variables; for example, it takes care of saving the old
+value in the plugin context to be restored on unload.
 
 ## Index
 
@@ -41,6 +42,10 @@ Save the state of the variable `VARNAME` in the global state variable `_OLD_VARN
 * **$1** (string): The plugin's name.
 * **$2** (string): Name of the environment variable to save.
 
+#### See also
+
+* [@zplugins_envvar_restore](#zpluginsenvvarrestore)
+
 ### @zplugins_envvar_restore
 
 Restore the state of the variable `VARNAME` from the global state variable `_OLD_VARNAME`.
@@ -52,5 +57,9 @@ Restore the state of the variable `VARNAME` from the global state variable `_OLD
 
 #### Variables set
 
-* NAME
+* **{NAME}** (any): Restore to original value.
+
+#### See also
+
+* [@zplugins_envvar_save](#zpluginsenvvarsave)
 

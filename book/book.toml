@@ -1,0 +1,37 @@
+[book]
+title = "zplugins -- Zsh plugin wrangler"
+authors = ["Simon Johnston"]
+language = "en"
+src = "src"
+
+[rust]
+edition = "2024"
+
+[build]
+build-dir = "mdbook"
+create-missing = true
+
+[output.html]
+git-repository-url = "https://github.com/johnstonskj/zsh-zplugins-plugin"
+additional-css = ["additional.css"]
+mathjax-support = false
+smart-punctuation = true
+definition-lists = true
+admonitions = true
+# input-404 = "The name of the markdown file used for missing files"
+# site-url = "The url where the book will be hosted"
+# cname = "The DNS subdomain or apex domain at which your book will be hosted"
+
+[output.html.fold]
+enable = true
+level = 2
+
+[output.html.playpen]
+line-numbers = true
+
+[output.html.print]
+enable = true
+page-break = true
+
+[output.html.search]
+use-boolean-and = true

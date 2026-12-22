@@ -1,7 +1,13 @@
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 #
 # @name Module env
-# @brief Plugin global variable helpers.
+# @brief Plugin environment variable helpers.
+#
+# @description
+#
+# This module provides the ability for a plugin to safely define global
+# environment variables; for example, it takes care of saving the old
+# value in the plugin context to be restored on unload.
 #
 
 #

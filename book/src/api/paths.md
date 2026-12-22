@@ -23,7 +23,7 @@ Plugin directory and file paths.
 * [@zplugins_add_to_fpath_if_exists](#zpluginsaddtofpathifexists)
 * [@zplugins_remove_from_fpath](#zpluginsremovefromfpath)
 
-## plugin
+## Plugin Paths
 
 Plugin directory and file paths.
 
@@ -47,7 +47,7 @@ Plugin directory and file paths.
 
 * The plugin's main file name.
 
-## bin-dir
+## Binary Paths
 
 Plugin standard `bin` sub-directory path.
 
@@ -77,7 +77,7 @@ Register the plugin's `bin` sub-directory, if it exists, as described in
 
 * The plugin's `bin` sub-directory path.
 
-## function-dir
+## Function Paths
 
 Plugin standard `functions` sub-directory path.
 
@@ -107,7 +107,7 @@ Register the plugin's `function` sub-directory, if it exists, as described in
 
 * The plugin's `functions` sub-directory path.
 
-## custom
+## Custom Paths
 
 Plugin custom paths.
 

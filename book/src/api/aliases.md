@@ -9,6 +9,9 @@ so that when the plugin is unloaded the alias is also removed. A plugin may call
 `@zplugins_define_alias` either during their `_init` function or during plugin
 sourcing.
 
+This allows for safe use of aliases, a useful shell feature, without the need to
+bloat startup files with a list of definitions.
+
 ## Index
 
 * [@zplugins_define_alias](#zpluginsdefinealias)
@@ -17,7 +20,8 @@ sourcing.
 ### @zplugins_define_alias
 
 Define the alias (name and value) and add the alias name to the plugin's context
-to allow it's removal later.
+to allow it's removal later. Generally this is called by the plugin's init
+function.
 
 #### Example
 
@@ -38,8 +42,8 @@ to allow it's removal later.
 
 ### @zplugins_unalias_all
 
-Remove all aliases remembered for the named plugin. Usually this is only called by
-the plugin unload function.
+Remove all aliases remembered for the named plugin. Usually this is called by
+the plugin's unload function.
 
 #### Arguments
 
@@ -48,5 +52,4 @@ the plugin unload function.
 #### See also
 
 * [@zplugins_define_alias](#zpluginsdefinealias)
-* [@zplugins_plugin_unload](load.md#zpluginspluginunload)
 

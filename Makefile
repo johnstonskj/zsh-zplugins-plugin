@@ -6,7 +6,7 @@ FUNCTIONS=$(wildcard $FUNCTION_DIR)/*)
 MODULE_DIR=$(CURDIR)/modules
 MODULES=$(wildcard $(MODULE_DIR)/*.zsh)
 SOURCES=$(MAIN_FILE) $(MODULES)
-DOC_DIR=$(CURDIR)/doc
+DOC_DIR=$(CURDIR)/book/src/api
 
 all: shdoc
 

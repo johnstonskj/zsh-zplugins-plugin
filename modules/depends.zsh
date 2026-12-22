@@ -3,6 +3,8 @@
 # @name Module depends
 # @brief Plugin dependency management.
 #
+# @description
+#
 # This module provides for plgins to declare dependencies which should be loaded prior
 # to the primary plugin. This list of dependencies is stored in the plugin's context
 # with the key `dependencies`.
