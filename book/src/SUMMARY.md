@@ -3,6 +3,7 @@
 - [Introduction](./introduction.md)
 - [Getting Started](./getting-started.md)
 - [What is a Plugin](./what-is.md)
+- [CLI Functions](./cli-functions.md)
 - [Current Plugins](./current-plugins.md)
 - [Using Profiles](./profiles.md)
 - [Writing a Plugin](./writing-a-plugin.md)

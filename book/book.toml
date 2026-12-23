@@ -18,8 +18,8 @@ mathjax-support = false
 smart-punctuation = true
 definition-lists = true
 admonitions = true
+site-url = "http://simonkjohnston.life/zsh-zplugins-plugin"
 # input-404 = "The name of the markdown file used for missing files"
-# site-url = "The url where the book will be hosted"
 # cname = "The DNS subdomain or apex domain at which your book will be hosted"
 
 [output.html.fold]
