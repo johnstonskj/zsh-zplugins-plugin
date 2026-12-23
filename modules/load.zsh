@@ -18,13 +18,13 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 #
 # @noargs
 #
-# @see @zplugins_plugin_load
+# @see zplugins_plugin_load
 #
-@zplugins_load_all_from_sheldon() {
-    .zplugins_log_info zplugins "loading all plugins managed by sheldon"
+zplugins_load_all_from_sheldon() {
+    _zplugins_log_info zplugins "loading all plugins managed by sheldon"
 
     if ! command -v sheldon >/dev/null 2>&1 ; then
-        .zplugins_log_error "${plugin_name}" "sheldon command not found!"
+        _zplugins_log_error "${plugin_name}" "sheldon command not found!"
     else
         local sourced
         local -a sourced_paths
@@ -39,10 +39,10 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
             plugin_paths+=( "=${line:1:-1}" )
         done
 
-        .zplugins_load_all_inner "${plugin_paths[*]}"
+        _zplugins_load_all_inner "${plugin_paths[*]}"
     fi
 }
-@zplugins_remember_fn zplugins @zplugins_load_all_from_sheldon
+zplugins_remember_fn zplugins zplugins_load_all_from_sheldon
 
 #
 # @description
@@ -52,34 +52,34 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 #
 # @noargs
 #
-# @see @zplugins_plugin_load
+# @see zplugins_plugin_load
 #
-@zplugins_load_all() {
-    .zplugins_load_all_from zplugins
+zplugins_load_all() {
+    _zplugins_load_all_from zplugins
 }
-@zplugins_remember_fn zplugins @zplugins_load_all
+zplugins_remember_fn zplugins zplugins_load_all
 
 # @internal
-.zplugins_load_all_from() { 
+_zplugins_load_all_from() { 
     local array_name="${1}"
-    .zplugins_log_info zplugins "loading all plugins from array '${array_name}'"
+    _zplugins_log_info zplugins "loading all plugins from array '${array_name}'"
 
     local plugin_name plugin_path
     local -a plugin_list
 
     for plugin_name in ${(P)array_name[@]}; do
-        plugin_path=$(.zplugins_find_load_path ${plugin_name})
+        plugin_path=$(_zplugins_find_load_path ${plugin_name})
         if [[ $? -eq 0 ]]; then
             plugin_list+=( "${plugin_name}=${plugin_path}" )
         else
-            .zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
+            _zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
         fi
     done
 
-    .zplugins_load_all_inner "${plugin_list[*]}"
+    _zplugins_load_all_inner "${plugin_list[*]}"
     return $?
 }
-@zplugins_remember_fn zplugins .zplugins_load_all_from
+zplugins_remember_fn zplugins _zplugins_load_all_from
 
 #
 # @description
@@ -111,19 +111,19 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 1 Invalid parameters.
 # @exitcode 2 Invalid plugin file.
 #
-# @see [@zplugins_register_bin_dir](paths.md#zpluginsregisterbindir)
-# @see [@zplugins_register_function_dir](paths.md#zpluginsregisterfunctiondir)
-# @see [@zplugins_remember_fn](functions.md#zpluginsrememberfn)
+# @see [zplugins_register_bin_dir](paths.md#zpluginsregisterbindir)
+# @see [zplugins_register_function_dir](paths.md#zpluginsregisterfunctiondir)
+# @see [zplugins_remember_fn](functions.md#zpluginsrememberfn)
 #
-@zplugins_plugin_load() {
+zplugins_plugin_load() {
     local plugin_path="${1:P}"
     local plugin_name="${2}"
     local plugin_dir plugin_file extension path_parts
 
-    .zplugins_log_info zplugins "loading plugin: { path: '${plugin_path}', name: '${plugin_name}' }"
+    _zplugins_log_info zplugins "loading plugin: { path: '${plugin_path}', name: '${plugin_name}' }"
 
     if [[ -f "${plugin_path}" && -n "${plugin_name}" ]]; then
-        : # We have everything we think we need
+        : # We have everything we think we need, this is here to be explicit
     elif [[ -f "${plugin_path}" && -z "${plugin_name}" ]]; then
         plugin_file=${plugin_path:t}
         extension="${plugin_file#*.}"
@@ -138,30 +138,31 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
         path_parts=( ${plugin_path} ${plugin_file} )
         plugin_path="${(j:/:)path_parts}"
     else
-        .zplugins_log_error "${plugin_name}" "call with either <DIR> <NAME> or <FILE>"
+        _zplugins_log_error "${plugin_name}" "call with either <DIR> <NAME> or <FILE>"
         return 1
     fi
 
     if [[ -f "${plugin_path}" ]]; then
-        if ! @zplugins_is_loaded ${plugin_name}; then
+        if ! zplugins_is_loaded ${plugin_name}; then
             if ! source "${plugin_path}"; then
-                .zplugins_log_error zplugins "could not source plugin from file ${plugin_path}; errno: $?"
+                _zplugins_log_error zplugins "could not source plugin from file ${plugin_path}; errno: $?"
             fi
 
-            .zplugins_plugin_setup ${plugin_name} ${plugin_path}
+            # Note: all the heavy lifting is done here ↴
+            _zplugins_plugin_setup ${plugin_name} ${plugin_path}
 
-            .zplugins_log_info zplugins "plugin '${plugin_name}' loaded"
+            _zplugins_log_info zplugins "plugin '${plugin_name}' loaded"
         else
-            .zplugins_log_warning zplugins "plugin '${plugin_name}' already loaded, cannot reload; loaded: $(@zplugins_loaded_plugin_names)"
+            _zplugins_log_warning zplugins "plugin '${plugin_name}' already loaded, cannot reload; loaded: $(zplugins_loaded_plugin_names)"
         fi
 
         return 0
     else
-        .zplugins_log_error zplugins "plugin path '${plugin_path}' is not a loadable file."
+        _zplugins_log_error zplugins "plugin path '${plugin_path}' is not a loadable file."
         return 2
     fi
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_load
+zplugins_remember_fn zplugins zplugins_plugin_load
 
 #
 # @description
@@ -183,25 +184,25 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 1 Cannot unload the plugin `zplugins` _if_ it is acting as plugin manager.
 # @exitcode 2 Plugin has no context data.
 #
-# @see [@zplugins_unfunction_all](functions.md#zpluginsunfunctionall)
-# @see [@zplugins_unalias_all](aliases.md#zpluginsunaliasall)
-# @see [@zplugins_unregister_bin_dir](paths.md#zpluginsunregisterbindir)
-# @see [@zplugins_remove_from_path](paths.md#zpluginsremovefrompath)
-# @see [@zplugins_unregister_function_dir](paths.md#zpluginsunregisterfunctiondir)
-# @see [@zplugins_remove_from_fpath](paths.md#zpluginsremovefrom_path)
+# @see [zplugins_unfunction_all](functions.md#zpluginsunfunctionall)
+# @see [zplugins_unalias_all](aliases.md#zpluginsunaliasall)
+# @see [zplugins_unregister_bin_dir](paths.md#zpluginsunregisterbindir)
+# @see [zplugins_remove_from_path](paths.md#zpluginsremovefrompath)
+# @see [zplugins_unregister_function_dir](paths.md#zpluginsunregisterfunctiondir)
+# @see [zplugins_remove_from_fpath](paths.md#zpluginsremovefrom_path)
 #
-@zplugins_plugin_unload() {
+zplugins_plugin_unload() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
     local plugin_data plugin_list dir_list dir
 
-    .zplugins_log_info zplugins "unloading plugin '${plugin_name}'"
+    _zplugins_log_info zplugins "unloading plugin '${plugin_name}'"
 
-    plugin_data=$(@zplugins_plugin_context_data ${plugin_name})
+    plugin_data=$(zplugins_plugin_context_data ${plugin_name})
 
     if [[ ${plugin_name} == zplugins && ${as_manager} ]]; then
-        .zplugins_log_warning zplugins 'cannot unload plugin as it is acting as plugin manager'
+        _zplugins_log_warning zplugins 'cannot unload plugin as it is acting as plugin manager'
         return 1
     elif [[ -n "${plugin_data}" ]]; then
 
@@ -209,39 +210,39 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
         # automatic stuff remains.
         if whence -f ${plugin_name}_plugin_unload &> /dev/null; then
             if ! ${plugin_name}_plugin_unload; then
-                .zplugins_log_error "${plugin_name}" "plugin's _unload function returned non-zero"
+                _zplugins_log_error "${plugin_name}" "plugin's _unload function returned non-zero"
             fi
         fi
 
-        @zplugins_unfunction_all ${plugin_name}
+        zplugins_unfunction_all ${plugin_name}
 
-        @zplugins_unalias_all ${plugin_name}
+        zplugins_unalias_all ${plugin_name}
 
-        @zplugins_unregister_bin_dir ${plugin_name}
+        zplugins_unregister_bin_dir ${plugin_name}
 
         builtin zstyle -a ${ZPLUGINS[_PLUGINS_CTX]}:${plugin_name} path dir_list
         for dir in ${dir_list[@]}; do
-            @zplugins_remove_from_path ${plugin_name} "${dir}"
+            zplugins_remove_from_path ${plugin_name} "${dir}"
         done
 
-        @zplugins_unregister_function_dir ${plugin_name}
+        zplugins_unregister_function_dir ${plugin_name}
 
         builtin zstyle -a ${ZPLUGINS[_PLUGINS_CTX]}${plugin_name} fpath dir_list
         for dir in ${dir_list[@]}; do
-            @zplugins_remove_from_fpath "${dir}"
+            zplugins_remove_from_fpath "${dir}"
         done
 
         builtin zstyle -d ${ZPLUGINS[_PLUGINS_CTX]}:${plugin_name}
-        .zplugins_remove_loaded_plugin "${plugin_name}"
+        _zplugins_remove_loaded_plugin "${plugin_name}"
 
-        .zplugins_log_info zplugins"plugin unloaded"
+        _zplugins_log_info zplugins"plugin unloaded"
     else
-        .zplugins_log_error zplugins "no context for plugin '${plugin_name}', cannot unload"
+        _zplugins_log_error zplugins "no context for plugin '${plugin_name}', cannot unload"
         return 2
     fi
     return 0
 }
-@zplugins_remember_fn zplugins @zplugins_unload
+zplugins_remember_fn zplugins zplugins_unload
 
 #
 # @description
@@ -249,7 +250,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # Determine whether a named plugin is loaded.
 #
 # @example
-#    if @zplugins_is_loaded myplugin; then
+#    if zplugins_is_loaded myplugin; then
 #        echo "myplugin is loaded"
 #    else
 #        echo "myplugin is not loaded"
@@ -260,9 +261,9 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 0 Named plugin is registered.
 # @exitcode 1 Named plugin is **not** registered.
 #
-# @see @zplugins_is_loaded
+# @see zplugins_is_loaded
 #
-@zplugins_is_loaded() {
+zplugins_is_loaded() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -273,7 +274,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
         return 1
     fi
 }
-@zplugins_remember_fn zplugins @zplugins_is_loaded
+zplugins_remember_fn zplugins zplugins_is_loaded
 
 #
 # @description
@@ -281,7 +282,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # Return an array of plugin names as a string.
 #
 # @example
-#    typeset -s name_str="$(@zplugins_loaded_plugin_names)"
+#    typeset -s name_str="$(zplugins_loaded_plugin_names)"
 #    typeset -a names=( ${(z)name_str} )
 #    echo "Loaded plugins: ${(j:, :)names}."
 #
@@ -289,9 +290,9 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 #
 # @stdout Space-separated list of plugin names _directly_ managed by `zplugins`.
 #
-# @see @zplugins_is_loaded
+# @see zplugins_is_loaded
 #
-@zplugins_loaded_plugin_names() {
+zplugins_loaded_plugin_names() {
     builtin emulate -L zsh
 
     if [[ "${ZPLUGINS[_LOADED]}" == " " ]]; then
@@ -300,7 +301,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
         printf '%s' "${ZPLUGINS[_LOADED]:1:-1}"
     fi
 }
-@zplugins_remember_fn zplugins @zplugins_loaded_plugin_names
+zplugins_remember_fn zplugins zplugins_loaded_plugin_names
 
 ###################################################################################################
 # Internal
@@ -314,27 +315,27 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 #
 # @noargs
 #
-.zplugins_load_bootstrap_plugins() {
-    .zplugins_log_info zplugins "loading plugins required to bootstrap .zshenv"
+_zplugins_load_bootstrap_plugins() {
+    _zplugins_log_info zplugins "loading plugins required to bootstrap .zshenv"
 
     local plugin_name plugin_path
     local -a plugin_list
 
     for plugin_name in ${ZPLUGINS_BOOTSTRAP_PLUGINS[@]}; do
-        if ! @zplugins_is_loaded ${plugin}; then
-            plugin_path=$(.zplugins_find_load_path ${plugin_name})
+        if ! zplugins_is_loaded ${plugin}; then
+            plugin_path=$(_zplugins_find_load_path ${plugin_name})
             if [[ $? -eq 0 ]]; then
                 plugin_list+=( "${plugin_name}=${plugin_path}" )
             else
-                .zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
+                _zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
             fi
         fi
     done
 
-    .zplugins_load_all_inner "${plugin_list[*]}"
+    _zplugins_load_all_inner "${plugin_list[*]}"
     return $?
 }
-@zplugins_remember_fn zplugins .zplugins_load_bootstrap_plugins
+zplugins_remember_fn zplugins _zplugins_load_bootstrap_plugins
 
 #
 # @internal
@@ -347,21 +348,21 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 0 Success
 # @exitcode 1 Named plugin **already** in the loaded plugin list.
 #
-# @see .zplugins_remove_loaded_plugin
+# @see _zplugins_remove_loaded_plugin
 #
-.zplugins_add_loaded_plugin() {
+_zplugins_add_loaded_plugin() {
     local plugin_name="${1}"
 
-    if [[ ! $(@zplugins_is_loaded ${plugin_name}) ]]; then
+    if [[ ! $(zplugins_is_loaded ${plugin_name}) ]]; then
         ZPLUGINS[_LOADED]="${ZPLUGINS[_LOADED]}${plugin_name} "
-        .zplugins_manager_update
+        _zplugins_manager_update
     else
-        .zplugins_log_error zplugins "plugin ${plugin_name} already in loaded list"
+        _zplugins_log_error zplugins "plugin ${plugin_name} already in loaded list"
         return 1
     fi
     return 0
 }
-@zplugins_remember_fn zplugins .zplugins_add_loaded_plugin
+zplugins_remember_fn zplugins _zplugins_add_loaded_plugin
 
 #
 # @internal
@@ -374,21 +375,21 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 0 Success
 # @exitcode 1 Named plugin **not** in the loaded plugin list.
 #
-# @see .zplugins_add_loaded_plugin
+# @see _zplugins_add_loaded_plugin
 #
-.zplugins_remove_loaded_plugin() {
+_zplugins_remove_loaded_plugin() {
     local plugin_name="${1}"
 
-    if [[ $(@zplugins_is_loaded ${plugin_name}) ]]; then
+    if [[ $(zplugins_is_loaded ${plugin_name}) ]]; then
         ZPLUGINS[_LOADED]="${ZPLUGINS[_LOADED]// ${plugin_name} / }"
-        .zplugins_manager_update
+        _zplugins_manager_update
     else
-        .zplugins_log_error zplugins "plugin ${plugin_name} not in loaded list"
+        _zplugins_log_error zplugins "plugin ${plugin_name} not in loaded list"
         return 1
     fi
     return 0
 }
-@zplugins_remember_fn zplugins .zplugins_add_loaded_plugin
+zplugins_remember_fn zplugins _zplugins_add_loaded_plugin
 
 #
 # @internal
@@ -399,7 +400,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 0 Success
 # @exitcode 1 No path found for the plugin.
 #
-.zplugins_find_load_path() {
+_zplugins_find_load_path() {
     local plugin_name="${1}"
     local -a try_dirs
     local -a try_files
@@ -419,7 +420,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
     done
     return 1
 }
-@zplugins_remember_fn zplugins .zplugins_find_load_path
+zplugins_remember_fn zplugins _zplugins_find_load_path
 
 #
 # @internal
@@ -436,7 +437,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 #
 # @exitcode 0 Success
 #
-.zplugins_load_all_inner() {
+_zplugins_load_all_inner() {
     local -a plugin_list=( ${(@s: :)1} )
     local entry parts load_path
 
@@ -444,25 +445,25 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
         parts=( ${(@s:=:)entry} )
 
         if [[ ${#parts} -eq 2 ]]; then
-            @zplugins_plugin_load ${parts[2]} ${parts[1]}
+            zplugins_plugin_load ${parts[2]} ${parts[1]}
         elif [[ ${#parts} -eq 1 && ${entry::1} == '=' ]]; then
-            @zplugins_plugin_load ${parts[1]}
+            zplugins_plugin_load ${parts[1]}
         elif [[ ${#parts} -eq 1 ]]; then
-            load_path="$(.zplugins_find_load_path ${parts[1]})"
+            load_path="$(_zplugins_find_load_path ${parts[1]})"
 
             if [ $? -eq 0 ]; then
-                @zplugins_plugin_load "${load_path}" ${parts[1]}
+                zplugins_plugin_load "${load_path}" ${parts[1]}
             else
-                .zplugins_log_error zplugins "cannot find a plugin location for '${parts[1]}'"
+                _zplugins_log_error zplugins "cannot find a plugin location for '${parts[1]}'"
             fi
         else
-            .zplugins_log_error zplugins "badly formed load string '${entry}'"
+            _zplugins_log_error zplugins "badly formed load string '${entry}'"
         fi
     done
 
     return 0
 }
-@zplugins_remember_fn zplugins .zplugins_load_all_inner
+zplugins_remember_fn zplugins _zplugins_load_all_inner
 
 #
 # @internal
@@ -475,7 +476,7 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
 # @exitcode 1 Plugin already setup
 # @exitcode 2 Plugin _init function error
 #
-.zplugins_plugin_setup() {
+_zplugins_plugin_setup() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -483,17 +484,17 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
     local plugin_dir="${plugin_path:h}"
     local plugin_file="${plugin_path:t}"
 
-    if ! @zplugins_is_loaded ${plugin_name}; then
-        .zplugins_plugin_ctx_set ${plugin_name} plugin-dir "${plugin_dir}"
-        .zplugins_plugin_ctx_set ${plugin_name} plugin-file "${plugin_file}"
-        .zplugins_field_parser "${plugin_name}" "${plugin_dir}/${plugin_file}"
+    if ! zplugins_is_loaded ${plugin_name}; then
+        _zplugins_plugin_ctx_set ${plugin_name} plugin-dir "${plugin_dir}"
+        _zplugins_plugin_ctx_set ${plugin_name} plugin-file "${plugin_file}"
+        _zplugins_field_parser "${plugin_name}" "${plugin_dir}/${plugin_file}"
 
-        local dependency_string="$(@zplugins_plugin_dependencies ${plugin_name})"
+        local dependency_string="$(zplugins_plugin_dependencies ${plugin_name})"
         if [[ -n "${dependency_string}" ]]; then
             local -a dependencies=( "${(z)dependency_string}" )
             local -a dependency
 
-            .zplugins_log_info "${plugin_name}" "loading dependencies (${(j:,:)dependencies}), ${#dependencies}, declared by plugin"
+            _zplugins_log_info "${plugin_name}" "loading dependencies (${(j:,:)dependencies}), ${#dependencies}, declared by plugin"
 
             for dependency in ${dependencies[@]}; do
                 local optional=false
@@ -502,40 +503,40 @@ declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
                     optional=true
                 fi
 
-                @zplugins_is_loaded ${dependency}
+                zplugins_is_loaded ${dependency}
                 local is_loaded=$?
 
                 if [[ ${is_loaded} -ne 0 && ${optional} == false ]]; then
-                    .zplugins_log_error "${plugin_name}" "dependency '${dependency}' NOT satisfied"
+                    _zplugins_log_error "${plugin_name}" "dependency '${dependency}' NOT satisfied"
                 elif [[ ${is_loaded} -ne 0 && ${optional} == true ]]; then
-                    .zplugins_log_warning "${plugin_name}" "optional dependency '${dependency}' NOT satisfied"
+                    _zplugins_log_warning "${plugin_name}" "optional dependency '${dependency}' NOT satisfied"
                 fi
             done
         fi
 
-        @zplugins_register_bin_dir ${plugin_name}
+        zplugins_register_bin_dir ${plugin_name}
 
-        @zplugins_register_function_dir ${plugin_name}
+        zplugins_register_function_dir ${plugin_name}
 
         if whence -f ${plugin_name}_plugin_unload &> /dev/null; then
-            @zplugins_remember_fn "${plugin_name}" ${plugin_name}_plugin_unload
+            zplugins_remember_fn "${plugin_name}" ${plugin_name}_plugin_unload
         fi
 
-        .zplugins_add_loaded_plugin "${plugin_name}"
+        _zplugins_add_loaded_plugin "${plugin_name}"
 
         # Do this last so that all the automatic registration stuff is complete
         # and any data/functions are accessible.
         if whence -f ${plugin_name}_plugin_init &> /dev/null; then
-            @zplugins_remember_fn "${plugin_name}" ${plugin_name}_plugin_init
+            zplugins_remember_fn "${plugin_name}" ${plugin_name}_plugin_init
             if ! ${plugin_name}_plugin_init "${plugin_path}" "${plugin_name}"; then
-                .zplugins_log_error "${plugin_name}" "plugin's _init function returned non-zero; errno: $?"
+                _zplugins_log_error "${plugin_name}" "plugin's _init function returned non-zero; errno: $?"
                 return 2
             fi
         fi
     else
-        .zplugins_log_warning zplugins "plugin '${plugin_name}' already setup, cannot re-setup"
+        _zplugins_log_warning zplugins "plugin '${plugin_name}' already setup, cannot re-setup"
         return 1
     fi
     return 0
 }
-@zplugins_remember_fn zplugins .zplugins_plugin_setup
+zplugins_remember_fn zplugins _zplugins_plugin_setup

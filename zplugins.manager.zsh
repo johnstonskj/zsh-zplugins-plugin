@@ -160,18 +160,10 @@ else
     typeset -ga zplugins
 fi
 
-#--------------------------------------------------------------------------------------------------
-# Load the log module during initialization.
-source "${ZPLUGINS[_MODULE_PATH]}/log.zsh"
-
-############################################################################
-# @section lifecycle
-# @description Plugin manager lifecycle functions.
-#
-
-# @internal
-@zplugins_manager_init() {
+_zplugins_manager_load_modules() {
     builtin emulate -L zsh
+
+    source "${ZPLUGINS[_MODULE_PATH]}/log.zsh"
 
     if [[ -z "${ZPLUGINS_ONLY_MODULES}" ]]; then
         local -a zplugins_only=()
@@ -181,24 +173,38 @@ source "${ZPLUGINS[_MODULE_PATH]}/log.zsh"
 
     for module in ${zplugins_all_modules[@]}; do
         if [[ ${#zplugins_only} -eq 0 || ${zplugins_only[(ie)${module}]} -le ${#zplugins_only} ]]; then
-            .zplugins_log_trace zplugins "loading module: ${module}.zsh from ${ZPLUGINS[_MODULE_PATH]}"
+            _zplugins_log_trace zplugins "loading module: ${module}.zsh from ${ZPLUGINS[_MODULE_PATH]}"
             source "${ZPLUGINS[_MODULE_PATH]}/${module}.zsh"
         fi
     done
 
-    .zplugins_manager_actual_init
-
-    .zplugins_profile_discovery
-
     return EC_SUCCESS
 }
 
-# @internal
-@zplugins_manager_unload() {
+############################################################################
+# @section lifecycle
+# @description Plugin manager lifecycle functions.
+#
+
+zplugins_manager_init() {
     builtin emulate -L zsh
 
-    .zplugins_log_trace zplugins "remove the plugin's global state variable"
+    return EC_SUCCESS
+}
+
+zplugins_manager_unload() {
+    builtin emulate -L zsh
+
+    _zplugins_log_trace zplugins "remove the plugin's global state variable"
     unset ZPLUGINS
+
+    if (( $+functions[_zplugins_error_module_unload] )); then
+        _zplugins_error_module_unload
+    fi
 
     return EC_SUCCESS
 }
+
+_zplugins_manager_load_modules
+_zplugins_manager_actual_init
+_zplugins_profile_discovery

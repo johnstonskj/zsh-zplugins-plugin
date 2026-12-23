@@ -31,7 +31,7 @@
 #
 # @see @zplugins_unalias_all
 #
-@zplugins_define_alias() {
+zplugins_define_alias() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -48,16 +48,16 @@
         alias_value="$*"
     fi
 
-    builtin zstyle -a $(@zplugins_plugin_context ${plugin_name}) aliases alias_list
+    builtin zstyle -a $(zplugins_plugin_context ${plugin_name}) aliases alias_list
 
     if [[ ${alias_list[(i)${fn_name}]} -gt ${#alias_list} ]]; then
         alias_list+=( $alias_name )
-        .zplugins_plugin_ctx_set ${plugin_name} aliases ${alias_list}
+        _zplugins_plugin_ctx_set ${plugin_name} aliases ${alias_list}
     fi
 
     alias ${alias_flag}${alias_name}=${alias_value}
 }
-@zplugins_remember_fn zplugins @zplugins_define_alias
+zplugins_remember_fn zplugins zplugins_define_alias
 
 #
 # @description
@@ -69,15 +69,15 @@
 #
 # @see @zplugins_define_alias
 #
-@zplugins_unalias_all() {
+zplugins_unalias_all() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
     local alias_list alias_name
-    builtin zstyle -a $(@zplugins_plugin_context ${plugin_name}) aliases alias_list
+    builtin zstyle -a $(zplugins_plugin_context ${plugin_name}) aliases alias_list
 
     for alias_name in ${alias_list[@]}; do
         unalias ${alias_name}
     done
 }
-@zplugins_remember_fn zplugins @zplugins_unalias_all
+zplugins_remember_fn zplugins zplugins_unalias_all

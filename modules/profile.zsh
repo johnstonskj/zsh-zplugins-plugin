@@ -34,11 +34,11 @@
 typeset -g ZPLUGINS_PROFILE
 
 # @internal
-.zplugins_profile_discovery() {
+_zplugins_profile_discovery() {
     if [[ -z "${ZPLUGINS_PROFILE}" ]]; then
         for profile_file in "${ZPLUGINS_PLUGIN_HOME}/profile" "$(xdg_config_for zplugins)/profile" "${HOME}/zplugins-profile"; do
             if [[ -f "${profile_file}" ]]; then
-                .zplugins_log_trace zplugins "profile file found, reading '${profile_file}'"
+                _zplugins_log_trace zplugins "profile file found, reading '${profile_file}'"
                 ZPLUGINS_PROFILE=$(sed -n -E '/[^[:space:]]/ { s/^[[:space:]]*([^[:space:]]+).*/\1/p; q; }' "${profile_file}")
                 break
             fi
@@ -49,7 +49,7 @@ typeset -g ZPLUGINS_PROFILE
     fi
     return 0
 }
-@zplugins_remember_fn zplugins .zplugins_profile_discovery
+zplugins_remember_fn zplugins _zplugins_profile_discovery
 
 #
 # @description
@@ -59,7 +59,7 @@ typeset -g ZPLUGINS_PROFILE
 # @noargs
 # @stdout The active profile name.
 #
-@zplugins_active_profile() {
+zplugins_active_profile() {
     echo "${ZPLUGINS_PROFILE}"
 }
-@zplugins_remember_fn zplugins @zplugins_active_profile
+zplugins_remember_fn zplugins zplugins_active_profile

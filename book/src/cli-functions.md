@@ -14,7 +14,7 @@ Formatters are tried in the following order:
 To avoid the use of an additional formatter and see only the raw Markdown set the environment
 variable `ZPS_NO_FORMAT` to the value `1`.
 
-### zps-context
+## Function zps-context
 
 This function will format the *context* for a loaded plugin. The context is a set of information
 maintained by the plugin manager about each plugin, tracking metadata and state. Each section
@@ -62,7 +62,7 @@ during initialization for faster run-time lookup.*
 * **repository**: https://gi
 ```
 
-### zps-doc
+## Function zps-doc
 
 This function wraps calls to the [shdoc](https://github.com/reconquest/shdoc) tool to produce
 structured documentation for a plugin.
@@ -106,7 +106,7 @@ Called when the plugin is unloaded to clean up after itself.
 _Function has no arguments._
 ```
 
-### zps-loaded
+## Function zps-loaded
 
 This function shows a list of all loaded plugins along with their brief description and version number.
 

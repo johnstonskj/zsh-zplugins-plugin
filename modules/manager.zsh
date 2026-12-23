@@ -19,44 +19,50 @@
 typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
 
 # @internal
-.zplugins_manager_actual_init() {
+_zplugins_manager_actual_init() {
     local as_manager plugin_data plugin_list dir_list dir
 
+    # 1. Set the as-manager flags as needed.
     if [[ "${ZPLUGINS_USE_AS_MANAGER}" =~ (#i)(true|yes|1) ]]; then
-        .zplugins_ctx_set as-manager yes
+        _zplugins_ctx_set as-manager yes
         as_manager=0
     else
-        .zplugins_ctx_set as-manager no
+        _zplugins_ctx_set as-manager no
         as_manager=1
     fi
 
+    # 2. If necessary setup the zsh managed plugin variables.
     if [[ (! -v zsh_loaded_plugins && ! -v PMSPEC) || ${as_manager} ]]; then
         typeset -ga zsh_loaded_plugins=()
         typeset -g PMSPEC="fbis"
     fi
 
-    .zplugins_load_all_from zplugins_bootstrap
+    # 3. Load self as a plugin
+    _zplugins_plugin_setup zplugins "${ZPLUGINS[_PATH]}"
+
+    # 4. Load all bootstrap plugins.
+    _zplugins_load_all_from zplugins_bootstrap
 
     # shellcheck disable=SC2086
     return ${EC_SUCCESS}
 }
-@zplugins_remember_fn zplugins .zplugins_manager_init
+zplugins_remember_fn zplugins _zplugins_manager_init
 
 # @internal
-.zplugins_as_manager() {
+_zplugins_as_manager() {
     builtin zstyle -t ${ZPLUGINS[_CTX]} as-manager
     return $?
 }
-@zplugins_remember_fn zplugins .zplugins_as_manager
+zplugins_remember_fn zplugins _zplugins_as_manager
 
 # @internal
-.zplugins_manager_update() {
+_zplugins_manager_update() {
     local plugin_list
 
-    if .zplugins_as_manager ; then
-        plugin_list=$(@zplugins_loaded_plugin_names)
+    if _zplugins_as_manager ; then
+        plugin_list=$(zplugins_loaded_plugin_names)
         zsh_loaded_plugins=(${(s: :)plugin_list})
         export zsh_loaded_plugins
     fi
 }
-@zplugins_remember_fn zplugins .zplugins_manager_update
+zplugins_remember_fn zplugins _zplugins_manager_update

@@ -20,7 +20,7 @@
 # @example
 #    0="$(@zplugins_normalize_zero "${0}")"
 #
-@zplugins_normalize_zero() {
+zplugins_normalize_zero() {
     builtin emulate -L zsh
 
     local zero="${1}"
@@ -28,7 +28,7 @@
     zero="${ZERO:-${${zero:#${ZSH_ARGZERO}}:-${(%):-%N}}}"
     printf '%s' "${${(M)zero:#/*}:-${PWD}/${zero}}"
 }
-@zplugins_remember_fn zplugins @zplugins_normalize_zero
+zplugins_remember_fn zplugins zplugins_normalize_zero
 
 #
 # @description Save the state of the variable `VARNAME` in the global state variable `_OLD_VARNAME`.
@@ -38,7 +38,7 @@
 #
 # @see @zplugins_envvar_restore
 #
-@zplugins_envvar_save() {
+zplugins_envvar_save() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -46,7 +46,7 @@
 
     .zplugins_plugin_ctx_set ${plugin_name} old-${env_var} "${(P)env_var}"
 }
-@zplugins_remember_fn zplugins @zplugins_envvar_save
+zplugins_remember_fn zplugins zplugins_envvar_save
 
 #
 # @description Restore the state of the variable `VARNAME` from the global state variable `_OLD_VARNAME`.
@@ -58,7 +58,7 @@
 #
 # @see @zplugins_envvar_save
 #
-@zplugins_envvar_restore() {
+zplugins_envvar_restore() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -68,4 +68,4 @@
 
     : ${(P)env_var::=${env_value}}
 }
-@zplugins_remember_fn zplugins @zplugins_envvar_restore
+zplugins_remember_fn zplugins zplugins_envvar_restore

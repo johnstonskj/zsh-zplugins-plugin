@@ -20,14 +20,15 @@
 #
 
 # @internal
-.zplugins_field_style_name() {
+_zplugins_field_style_name() {
     local field_name="${1}"
 
     printf '%s' "field_@_${field_name}"
 }
+zplugins_remember_fn zplugins _zplugins_field_style_name
 
 # @internal
-.zplugins_field_parser() {
+_zplugins_field_parser() {
     local plugin_name="${1}"
     local plugin_file_path="${2}"
 
@@ -39,7 +40,7 @@
             header_state=space
         elif [[ ${header_state} =~ (top|space|within) && "${line}" =~ ^#[[:space:]]*@([[:alpha:]]+)[[:space:]]*:?[[:space:]]+([^[:space:]].*)$ ]]; then
             header_state=within
-            .zplugins_plugin_ctx_set ${plugin_name} "$(.zplugins_field_style_name ${match[1]})" "${match[2]}"
+            _zplugins_plugin_ctx_set ${plugin_name} "$(_zplugins_field_style_name ${match[1]})" "${match[2]}"
         elif [[ ${header_state} == within && "${line}" =~ ^[[:space:]]*$ ]]; then
             break
         fi
@@ -48,58 +49,59 @@
     # shellcheck disable=SC2086
     return ${EC_SUCCESS}
 }
+zplugins_remember_fn zplugins _zplugins_field_parser
 
 #
 # @arg $1 string The plugin's name.
 # @stdout The value of the `@brief` header field.
 #
-@zplugins_short_description() {
+zplugins_short_description() {
     builtin emulate -L zsh
 
-    .zplugins_plugin_ctx_get "${1}" "$(.zplugins_field_style_name brief)"
+    _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name brief)"
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_short_description
+zplugins_remember_fn zplugins zplugins_plugin_short_description
 
 #
 # @arg $1 string The plugin's name.
 # @stdout The value of the `@repository` header field.
 #
-@zplugins_plugin_repository() {
+zplugins_plugin_repository() {
     builtin emulate -L zsh
 
-    .zplugins_plugin_ctx_get "${1}" "$(.zplugins_field_style_name repository)"
+    _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name repository)"
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_repository
+zplugins_remember_fn zplugins zplugins_plugin_repository
 
 #
 # @arg $1 string The plugin's name.
 # @stdout The value of the `Homepage` header field.
 #
-@zplugins_plugin_homepage() {
+zplugins_plugin_homepage() {
     builtin emulate -L zsh
 
-    .zplugins_plugin_ctx_get "${1}" "$(.zplugins_field_style_name homepage)"
+    _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name homepage)"
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_homepage
+zplugins_remember_fn zplugins zplugins_plugin_homepage
 
 #
 # @arg $1 string The plugin's name.
 # @stdout The value of the `Version` header field.
 #
-@zplugins_plugin_version() {
+zplugins_plugin_version() {
     builtin emulate -L zsh
 
-    .zplugins_plugin_ctx_get "${1}" "$(.zplugins_field_style_name version)"
+    _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name version)"
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_version
+zplugins_remember_fn zplugins zplugins_plugin_version
 
 #
 # @arg $1 string The plugin's name.
 # @stdout The value of the `License` header field.
 #
-@zplugins_license() {
+zplugins_license() {
     builtin emulate -L zsh
 
-    .zplugins_plugin_ctx_get "${1}" "$(.zplugins_field_style_name license)"
+    _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name license)"
 }
-@zplugins_remember_fn zplugins @zplugins_plugin_license
+zplugins_remember_fn zplugins zplugins_plugin_license

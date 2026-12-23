@@ -13,7 +13,6 @@ TBD
 ```zsh
 ZPLUGINS_PLUGIN_HOME=${XDG_DATA_HOME:-${HOME}/.local/share}/zsh/plugins
 source "${ZPLUGINS_PLUGIN_HOME}/zsh-zplugins-plugin/zplugins.manager.zsh"
-@zplugins_manager_init
 ```
 
 ### Zshrc

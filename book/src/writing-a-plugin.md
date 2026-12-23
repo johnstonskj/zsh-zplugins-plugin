@@ -1,6 +1,5 @@
 # Writing a Plugin
 
-
 ## Miniml Plugin Skeleton
 
 ```bash
@@ -16,8 +15,7 @@
 # @description Plugin lifecycle functions.
 #
 
-## Plugin Lifecycle
-
+# @internal
 foo_plugin_init() {
     builtin emulate -L zsh
 
@@ -25,6 +23,7 @@ foo_plugin_init() {
 }
 @zplugins_remember_fn foo foo_plugin_init
 
+# @internal
 foo_plugin_unload() {
     builtin emulate -L zsh
 

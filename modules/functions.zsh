@@ -11,7 +11,7 @@
 # @arg $1 string The plugin's name.
 # @arg $2 string The name of the function to remember.
 #
-@zplugins_remember_fn() {
+zplugins_remember_fn() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -29,12 +29,12 @@
         builtin zstyle ${ZPLUGINS[_PLUGINS_CTX]}:${plugin_name} functions ${fn_list}
 
         if [[ "${fn_name}" == _* && -z "${_comps[${fn_name:2}]}" ]]; then
-            .zplugins_log_info ${plugin_name} "function appears to be a completion for command '${fn_name:1}', adding to '_comps'"
+            _zplugins_log_info ${plugin_name} "function appears to be a completion for command '${fn_name:1}', adding to '_comps'"
             _comps[${fn_name:1}]=${fn_name}
         fi
     fi
 }
-@zplugins_remember_fn zplugins @zplugins_remember_fn
+zplugins_remember_fn zplugins zplugins_remember_fn
 
 #
 # @description
@@ -43,7 +43,7 @@
 #
 # @arg $1 string The plugin's name.
 #
-@zplugins_unfunction_all() {
+zplugins_unfunction_all() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
@@ -56,4 +56,4 @@
         fi
     done
 }
-@zplugins_remember_fn zplugins @zplugins_unfunction_all
+zplugins_remember_fn zplugins zplugins_unfunction_all
