@@ -44,7 +44,7 @@ zplugins_envvar_save() {
     local plugin_name="${1}"
     local env_var="${2}"
 
-    .zplugins_plugin_ctx_set ${plugin_name} old-${env_var} "${(P)env_var}"
+    _zplugins_plugin_ctx_set ${plugin_name} old-${env_var} "${(P)env_var}"
 }
 zplugins_remember_fn zplugins zplugins_envvar_save
 
@@ -64,7 +64,7 @@ zplugins_envvar_restore() {
     local plugin_name="${1}"
     local env_var="${2}"
 
-    .zplugins_plugin_ctx_set old-${env_var} env_value
+    _zplugins_plugin_ctx_set old-${env_var} env_value
 
     : ${(P)env_var::=${env_value}}
 }
