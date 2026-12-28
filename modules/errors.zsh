@@ -5,14 +5,18 @@
 # 
 # @description
 # 
-# |   | Constant             | Description                        | Predicate                  |
-# |---|----------------------|------------------------------------|----------------------------|
-# | 0 | `EC_SUCCESS`         | All good.                          | `@is_success`              |
-# | 1 | `EC_ERROR`           | An unspecified error occurred.     | `@is_error`                |
-# | 2 | `EC_ARG_ERROR`       | Incorrect arguments provided.      | `@is_argument_error`       |
-# | 3 | `EC_EXEC_ERROR`      | Execution of sub-process failed.   | `@is_execution_error`      |
-# | 4 | `EC_EXISTS_ERROR`    | File system entity already exists. | `@is_already_exists_error` |
-# | 5 | `EC_NOT_FOUND_ERROR` | File system entity not found.      | `@is_not_found_error`      |
+# |   | Constant                        | Description                           | Predicate                     |
+# |---|---------------------------------|---------------------------------------|-------------------------------|
+# | 0 | `EC_SUCCESS`                    | All good.                             | `is_success`                  |
+# | 1 | `EC_ERROR`                      | An unspecified error occurred.        | `is_error`                    |
+# | 2 | `EC_ARG_ERROR`                  | Incorrect arguments provided.         | `is_argument_error`           |
+# | 3 | `EC_EXEC_ERROR`                 | Execution of sub-process failed.      | `is_execution_error`          |
+# | 4 | `EC_EXISTS_ERROR`               | File system entity already exists.    | `is_already_exists_error`     |
+# | 5 | `EC_NOT_FOUND_ERROR`            | File system entity not found.         | `is_not_found_error`          |
+# | 6 | `EC_NOT_INSTALLED_ERROR`        | Command/tool not installed.           | `is_not_installed_error`      |
+# | 7 | `EC_ALREADY_INSTALLED_ERROR`    | Command/tool already installed.       | `is_already_installed_error`  |
+# | 8 | `EC_NOT_LOADED_ERROR`           | Plugin not loaded.                    | `is_not_loaded_error`         |
+# | 9 | `EC_ALREADY_LOADED_ERROR`       | Plugin already loaded.                | `is_already_loaded_error`     |
 #
 # @example
 #    typeset -gi EC_SUCCESS
@@ -35,6 +39,8 @@ typeset -gir EC_EXISTS_ERROR=4
 typeset -gir EC_NOT_FOUND_ERROR=5
 typeset -gir EC_NOT_INSTALLED_ERROR=6
 typeset -gir EC_ALREADY_INSTALLED_ERROR=7
+typeset -gir EC_NOT_LOADED_ERROR=8
+typeset -gir EC_ALREADY_LOADED_ERROR=9
 
 #
 # @description Test whether it's argument equals `EC_SUCCESS`.
@@ -133,6 +139,62 @@ is_not_found_error() {
 }
 # not loaded: zplugins_remember_fn zplugins is_not_found_error
 
+#
+# @description Test whether it's argument equals `EC_NOT_INSTALLED_ERROR`.
+#
+# @arg $1 int The value to test
+#
+# @exitcode 0 The value of `$1` **is** equal to `EC_NOT_INSTALLED_ERROR`.
+# @exitcode 1 The value of `$1` is **not** equal to `EC_NOT_INSTALLED_ERROR`.
+#
+is_command_not_installed_error() {
+    local -i exit_code=${1}
+    [[ ${exit_code} -eq ${EC_NOT_INSTALLED_ERROR} ]]
+}
+# not loaded: zplugins_remember_fn zplugins is_command_not_installed_error
+
+#
+# @description Test whether it's argument equals `EC_ALREADY_INSTALLED_ERROR`.
+#
+# @arg $1 int The value to test
+#
+# @exitcode 0 The value of `$1` **is** equal to `EC_ALREADY_INSTALLED_ERROR`.
+# @exitcode 1 The value of `$1` is **not** equal to `EC_ALREADY_INSTALLED_ERROR`.
+#
+is_command_already_installed_error() {
+    local -i exit_code=${1}
+    [[ ${exit_code} -eq ${EC_ALREADY_INSTALLED_ERROR} ]]
+}
+# not loaded: zplugins_remember_fn zplugins is_command_already_installed_error
+
+#
+# @description Test whether it's argument equals `EC_NOT_LOADED_ERROR`.
+#
+# @arg $1 int The value to test
+#
+# @exitcode 0 The value of `$1` **is** equal to `EC_NOT_LOADED_ERROR`.
+# @exitcode 1 The value of `$1` is **not** equal to `EC_NOT_LOADED_ERROR`.
+#
+is_plugin_not_loaded_error() {
+    local -i exit_code=${1}
+    [[ ${exit_code} -eq ${EC_NOT_LOADED_ERROR} ]]
+}
+# not loaded: zplugins_remember_fn zplugins is_plugin_not_loaded_error
+
+#
+# @description Test whether it's argument equals `EC_ALREADY_LOADED_ERROR`.
+#
+# @arg $1 int The value to test
+#
+# @exitcode 0 The value of `$1` **is** equal to `EC_ALREADY_LOADED_ERROR`.
+# @exitcode 1 The value of `$1` is **not** equal to `EC_ALREADY_LOADED_ERROR`.
+#
+is_plugin_already_loaded_error() {
+    local -i exit_code=${1}
+    [[ ${exit_code} -eq ${EC_ALREADY_LOADED_ERROR} ]]
+}
+# not loaded: zplugins_remember_fn zplugins is_plugin_already_loaded_error
+
 _zplugins_error_module_unload() {
     typeset +r EC_SUCCESS
     unset EC_SUCCESS
@@ -150,4 +212,8 @@ _zplugins_error_module_unload() {
     unset EC_NOT_INSTALLED_ERROR
     typeset +r EC_ALREADY_INSTALLED_ERROR
     unset EC_ALREADY_INSTALLED_ERROR
+    typeset +r EC_NOT_LOADED_ERROR
+    unset EC_NOT_LOADED_ERROR
+    typeset +r EC_ALREADY_LOADED_ERROR
+    unset EC_ALREADY_LOADED_ERROR
 }

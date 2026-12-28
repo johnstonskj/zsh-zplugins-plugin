@@ -99,7 +99,7 @@ zplugins_remember_fn zplugins zplugins_plugin_version
 # @arg $1 string The plugin's name.
 # @stdout The value of the `License` header field.
 #
-zplugins_license() {
+zplugins_plugin_license() {
     builtin emulate -L zsh
 
     _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name license)"

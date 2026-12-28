@@ -87,7 +87,7 @@ zplugins_deferred_eval_for_all_plugins() {
 for plugin in $(zplugins_loaded_plugin_names) ; do
     local eval_expr="\$(zplugins_deferred_eval_for_plugin \${plugin})"
     if [[ -n "\${eval_expr}" ]]; then
-        _zplugins_log_trace ${plugin} "running deferred evaluation expression '\${eval_expr}'"
+        _zplugins_log_trace \${plugin} "running deferred evaluation expression '\${eval_expr}'"
         eval "eval \"\${eval_expr}\""
     fi
 done

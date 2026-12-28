@@ -1,5 +1,9 @@
 # shellcheck disable=SC2148 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
+declare -gi EC_ARG_ERROR
+declare -gi EC_NOT_LOADED_ERROR
+declare -gi EC_SUCCESS
+
 if ! command -v shdoc >/dev/null 2>&1; then
     echo "Error: no 'shdoc' command installed"
     return 1
@@ -9,18 +13,18 @@ declare name="${1}"
 if [[ -z "${name}" ]]; then
     # shellcheck disable=SC2086
     echo "Usage: $(basename ${0}) PLUGIN-NAME"
-    return 1
+    return ${EC_ARG_ERROR}
 fi
 
-if ! @zplugins_is_loaded "${name}"; then
+if ! zplugins_is_loaded "${name}"; then
     echo "Error: plugin '${name}' is not loaded."
-    return 1
+    return ${EC_NOT_LOADED_ERROR}
 fi
 
 # shellcheck disable=SC2155,SC2086
-declare plugin_dir="$(@zplugins_plugin_dir ${name})"
+declare plugin_dir="$(zplugins_plugin_dir ${name})"
 # shellcheck disable=SC2155,SC2086
-declare plugin_file="${plugin_dir}/$(@zplugins_plugin_file ${name})"
+declare plugin_file="${plugin_dir}/$(zplugins_plugin_file ${name})"
 
 ###################################################################################################
 # Pre-process File

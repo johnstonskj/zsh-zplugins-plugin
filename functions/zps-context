@@ -1,15 +1,19 @@
 # shellcheck shell=bash disable=SC2296 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
+declare -gi EC_ARG_ERROR
+declare -gi EC_NOT_LOADED_ERROR
+declare -gi EC_SUCCESS
+
 declare name="${1}"
 if [[ -z "${name}" ]]; then
     # shellcheck disable=SC2086
     echo "Usage: $(basename ${0}) PLUGIN-NAME"
-    return 1
+    return ${EC_ARG_ERROR}
 fi
 
-if ! @zplugins_is_loaded "${name}"; then
+if ! zplugins_is_loaded "${name}"; then
     echo "Error: plugin '${name}' is not loaded."
-    return 1
+    return ${EC_NOT_LOADED_ERROR}
 fi
 
 ###################################################################################################
@@ -61,7 +65,7 @@ content="${content}Plugin source in file \`${plugin_file}\`, in directory \`[$(b
 
 if [[ ${#aliases} -gt 0 ]]; then
     content="${content}## Defined Aliases\n\n"
-    content="${content}*Aliases are defined via a call to \`@zplugins_define_alias\` during initialization. They are tracked so that they can be un-defined during plugin unload.*\n\n"
+    content="${content}*Aliases are defined via a call to \`zplugins_define_alias\` during initialization. They are tracked so that they can be un-defined during plugin unload.*\n\n"
 
     for name in "${aliases[@]}"; do
         content="${content}* \`${name}\`\n"
@@ -71,11 +75,11 @@ fi
 
 if [[ ${#dependencies} -gt 0 ]]; then
     content="${content}## Declared Dependencies\n\n"
-    content="${content}*Dependencies are defined via a call to \`@zplugins_declare_plugin_dependencies\` during initialization.*\n\n"
+    content="${content}*Dependencies are defined via a call to \`zplugins_declare_plugin_dependencies\` during initialization.*\n\n"
 
     for dep in "${dependencies[@]}"; do
         # shellcheck disable=SC2155,2086
-        declare dep_brief="$(@zplugins_short_description ${dep})"
+        declare dep_brief="$(zplugins_short_description ${dep})"
         content="${content}* \`${dep}\`: ${dep_brief}\n"
     done
     content="${content}\n"
@@ -83,7 +87,7 @@ fi
 
 if [[ ${#functions} -gt 0 ]]; then
     content="${content}## Defined Functions\n\n"
-    content="${content}*Functions are may be tracked manually using \`@zplugins_remember_fn\`, or \`@zplugins_register_function_dir\`. However, the plugin manager will automatically define/track functions in the \`functions\` directory and a plugins \`_init\` and \`_unload\` functions.*\n\n"
+    content="${content}*Functions are may be tracked manually using \`zplugins_remember_fn\`, or \`zplugins_register_function_dir\`. However, the plugin manager will automatically define/track functions in the \`functions\` directory and a plugins \`_init\` and \`_unload\` functions.*\n\n"
 
     for fun in "${functions[@]}"; do
         if [[ "${fun}" == .* ]]; then
@@ -98,7 +102,7 @@ fi
 # shellcheck disable=SC1009
 if [[ ${#envvars} -gt 0 ]]; then
     content="${content}## Saved Environment Variables\n\n"
-    content="${content}*Environment variables can be saved during initialization with a call to \`@zplugins_envvar_save\` which will then restore their original value when the plugin is unloaded.*\n\n"
+    content="${content}*Environment variables can be saved during initialization with a call to \`zplugins_envvar_save\` which will then restore their original value when the plugin is unloaded.*\n\n"
 
     # shellcheck disable=SC2296
     for key in "${(@ko)envvars[@]}"; do
@@ -121,7 +125,7 @@ fi
 context=$(zstyle -L :zplugins:plugins:"${name}" | cut -d' ' -f2-)
 content="${content}## Raw Zstyle Context\n\n"
 content="${content}\`\`\`bash\n"
-content="${content}❯ zstyle -L :zplugins:plugins:${name} | cut -d' ' -f2-\n"
+content="${content}$ zstyle -L :zplugins:plugins:${name} | cut -d' ' -f2-\n"
 content="${content}${context}\n"
 content="${content}\`\`\`\n"
 

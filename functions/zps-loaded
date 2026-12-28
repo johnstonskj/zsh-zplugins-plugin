@@ -1,73 +1,293 @@
 # shellcheck disable=SC2148 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
+# shellcheck disable=SC2155
+declare -r cmd_name="$(basename "${0}")"
+
 # shellcheck disable=SC2034,SC2155 # lint thinks 'name_string' is unused.
-declare name_string="$(@zplugins_loaded_plugin_names)"
+declare name_string="$(zplugins_loaded_plugin_names)"
 
 # shellcheck disable=SC2296 # lint doesn't understand '(z)'
 declare -a names=( "${(zo)name_string}" )
+declare -i name_max_len=${#${:-Name}}
+
+declare -i show_descriptions=1
 declare -a descriptions
+declare -i descr_max_len=${#${:-Description}}
+
+declare -i show_versions=1
 declare -a versions
+declare -i version_max_len=${#${:-Version}}
 
-declare -i name_max=${#${:-Name}}
-declare -i descr_max=${#${:-Description}}
-declare -i version_max=${#${:-Version}}
+declare -i show_licenses=0
+declare -a licenses
+declare -i license_max_len=${#${:-Version}}
 
-# shellcheck disable=SC2051
-for i in {1..${#names[@]}}; do
-    declare -i current_len=${#names[i]}
-    if (( current_len > name_max )); then
-        name_max=$current_len
-    fi
-    descriptions[i]="$(@zplugins_short_description "${names[i]}")"
-    current_len=${#descriptions[i]}
-    if (( current_len > descr_max )); then
-        descr_max=$current_len
-    fi
-    versions[i]="$(@zplugins_plugin_version "${names[i]}")"
-    current_len=${#versions[i]}
-    if (( current_len > version_max )); then
-        version_max=$current_len
-    fi
-done
+declare -i show_files=0
+declare -a files
+declare -i file_max_len=${#${:-Version}}
 
-declare Content
+# TODO? dir: $(zplugins_plugin_dir ${name})
 
-content="# Loaded Plugins\n"
+declare -i show_repositories=0
+declare -a repositories
+declare -i repository_max_len=${#${:-Version}}
 
-printf -v line "| %-${name_max}s | %-${descr_max}s | %-${version_max}s |" "Name" "Description" "Version"
-content="${content}\n${line}"
+declare -i show_homepages=0
+declare -a homepages
+declare -i homepage_max_len=${#${:-Version}}
 
-# shellcheck disable=SC2296
-printf -v line "| %s | %s | %s |" "${(l(${name_max})(-))}" "${(l(${descr_max})(-))}" "${(l(${version_max})(-))}"
-content="${content}\n${line}"
+declare -i help_displayed=0
 
+declare -gi EC_ARG_ERROR
+declare -gi EC_SUCCESS
 
-# shellcheck disable=SC2051,SC2296 # lint doesn't understand '(o)'
-for i in {1..${#names[@]}}; do
-    declare name="${names[i]}"
-    declare brief="${descriptions[i]}"
-    declare version="${versions[i]}"
+function handle_command_line_flags() {
+    while (( $# > 0 )); do
+        if [[ -n "${1}" ]]; then
+            case ${1} in
+                -d|--description)
+                    show_descriptions=1 ;;
+                --no-description)
+                    show_descriptions=0 ;;
+                -v|--version)
+                    show_versions=1 ;;
+                --no-version)
+                    show_versions=0 ;;
+                -l|--license)
+                    show_licenses=1 ;;
+                --no-license)
+                    show_licenses=0 ;;
+                -f|--file)
+                    show_files=1 ;;
+                --no-file)
+                    show_files=0 ;;
+                -r|--repository)
+                    show_repositories=1 ;;
+                --no-repository)
+                    show_repositories=0 ;;
+                -h|--homepage)
+                    show_homepages=1 ;;
+                --no-homepage)
+                    show_homepages=0 ;;
+                --help)
+                    cat << EOF
+Usage: ${cmd_name} [OPTIONS]
 
-    printf -v line "| %-${name_max}s | %-${descr_max}s | %-${version_max}s |" "${name}" "${brief}" "${version}"
+OPTIONS
+    -d --description      Include description column in output
+       --no-description   Exclude description column from output
+    -v --version          Include version column in output
+       --no-version       Exclude version column from output
+    -l --license          Include license expression column in output
+       --no-license       Exclude license expression column from output
+    -f --file             Include file name column in output
+       --no-file          Exclude file name column from output
+    -r --repository       Include repository URL column in output
+       --no-repository    Exclude repository URL column from output
+    -h --homepage         Include homepage URL column in output
+       --no-homepage      Exclude homepage URL column from output
+       --help             This help content
+EOF
+                    help_displayed=1
+                    ;;
+                *)
+                    echo "Error: unknown argument, value '${1}'. Try ${cmd_name} --help"
+                    return ${EC_ARG_ERROR}
+            esac
+        fi
+        shift
+    done
+}
+
+###################################################################################################
+# Gather all plugin data for tabular output
+###################################################################################################
+function populate_arrays() {
+    # shellcheck disable=SC2051
+    for i in {1..${#names[@]}}; do
+        declare -i current_len=${#names[i]}
+        if (( current_len > name_max_len )); then
+            name_max_len=$current_len
+        fi
+        
+        if (( show_descriptions )); then
+            descriptions[i]="$(zplugins_short_description "${names[i]}")"
+            current_len=${#descriptions[i]}
+            if (( current_len > descr_max_len )); then
+                descr_max_len=$current_len
+            fi
+        fi
+
+        if (( show_versions )); then
+            versions[i]="$(zplugins_plugin_version "${names[i]}")"
+            current_len=${#versions[i]}
+            if (( current_len > version_max_len )); then
+                version_max_len=$current_len
+            fi
+        fi
+
+        if (( show_licenses )); then
+            licenses[i]="$(zplugins_plugin_license "${names[i]}")"
+            current_len=${#licenses[i]}
+            if (( current_len > license_max_len )); then
+                license_max_len=$current_len
+            fi
+        fi
+
+        if (( show_files )); then
+            files[i]="$(zplugins_plugin_file "${names[i]}")"
+            current_len=${#files[i]}
+            if (( current_len > file_max_len )); then
+                file_max_len=$current_len
+            fi
+        fi
+
+        if (( show_repositories )); then
+            repositories[i]="$(zplugins_plugin_repository "${names[i]}")"
+            current_len=${#repositories[i]}
+            if (( current_len > repository_max_len )); then
+                repository_max_len=$current_len
+            fi
+        fi
+
+        if (( show_homepages )); then
+            homepages[i]="$(zplugins_plugin_homepage "${names[i]}")"
+            current_len=${#homepages[i]}
+            if (( current_len > homepage_max_len )); then
+                homepage_max_len=$current_len
+            fi
+        fi
+    done
+}
+
+declare content
+
+###################################################################################################
+# Format arrays as a table
+###################################################################################################
+function arrays_to_content_string() {
+    content="# Loaded Plugins\n"
+
+    declare line
+
+    printf -v line "| %-${name_max_len}s" "**Name**"
     content="${content}\n${line}"
-done
+    if (( show_descriptions )); then
+        printf -v line "| %-${descr_max_len}s" "**Description**"
+        content="${content}${line}"
+    fi
+    if (( show_versions )); then
+        printf -v line "| %-${version_max_len}s" "**Version**"
+        content="${content}${line}"
+    fi
+    if (( show_licenses )); then
+        printf -v line "| %-${version_max_len}s" "**License**"
+        content="${content}${line}"
+    fi
+    if (( show_files )); then
+        printf -v line "| %-${version_max_len}s" "**File**"
+        content="${content}${line}"
+    fi
+    if (( show_repositories )); then
+        printf -v line "| %-${version_max_len}s" "**Repository**"
+        content="${content}${line}"
+    fi
+    if (( show_homepages )); then
+        printf -v line "| %-${version_max_len}s" "**Homepage**"
+        content="${content}${line}"
+    fi
+    content="${content} |"
+
+    # shellcheck disable=SC2296
+    printf -v line "| %-${name_max_len}s" "${(l(${name_max_len})(-))}"
+    content="${content}\n${line}"
+    if (( show_descriptions )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${descr_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    if (( show_versions )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${version_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    if (( show_licenses )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${license_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    if (( show_files )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${file_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    if (( show_repositories )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${repository_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    if (( show_homepages )); then
+        # shellcheck disable=SC2296
+        printf -v line "| %s" "${(l(${homepage_max_len})(-))}"
+        content="${content}${line}"
+    fi
+    content="${content} |"
+
+    # shellcheck disable=SC2051,SC2296 # lint doesn't understand '(o)'
+    for i in {1..${#names[@]}}; do
+        printf -v line "| %-${name_max_len}s" "${names[i]}"
+        content="${content}\n${line}"
+        if (( show_descriptions )); then
+            printf -v line "| %-${descr_max_len}s" "${descriptions[i]}"
+            content="${content}${line}"
+        fi
+        if (( show_versions )); then
+            printf -v line "| %-${version_max_len}s" "${versions[i]}"
+            content="${content}${line}"
+        fi
+        if (( show_licenses )); then
+            printf -v line "| %-${license_max_len}s" "${licenses[i]}"
+            content="${content}${line}"
+        fi
+        if (( show_files )); then
+            printf -v line "| %-${file_max_len}s" "${files[i]}"
+            content="${content}${line}"
+        fi
+        if (( show_repositories )); then
+            printf -v line "| %-${repository_max_len}s" "${repositories[i]}"
+            content="${content}${line}"
+        fi
+        if (( show_homepages )); then
+            printf -v line "| %-${homepage_max_len}s" "${homepages[i]}"
+            content="${content}${line}"
+        fi
+        content="${content} |"
+    done
+}
 
 ###################################################################################################
 # Display, formatted if possible
 ###################################################################################################
-
-if [[ "${ZPS_NO_FORMAT}" == "1" ]]; then
-    echo "${content}"
-else
-    if command -v glow >/dev/null 2>&1; then
-        echo "${content}" | glow -w ${COLUMNS}
-    elif command -v cat >/dev/null 2>&1; then
-        echo "${content}" | cat --language md
+function write_content() {
+    if [[ "${ZPS_NO_FORMAT}" == "1" ]]; then
+        echo "${content}"
     else
-        declare -s pager="${PAGER:-more}"
-        echo "${content}" | ${pager}
+        if command -v glow >/dev/null 2>&1; then
+            echo "${content}" | glow -w ${COLUMNS}
+        elif command -v bat >/dev/null 2>&1; then
+            echo "${content}" | bat --language md
+        else
+            declare -s pager="${PAGER:-more}"
+            echo "${content}" | ${pager}
+        fi
     fi
-fi
+}
 
-# shellcheck disable=SC2086
-return ${EC_SUCCESS}
+if handle_command_line_flags "$@" && ! (( help_displayed )); then
+    populate_arrays
+    arrays_to_content_string
+    write_content
+    return ${EC_SUCCESS}
+else
+    return ${EC_ARG_ERROR}
+fi
