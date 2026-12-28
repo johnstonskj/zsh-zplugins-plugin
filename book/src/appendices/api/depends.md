@@ -10,17 +10,17 @@ with the key `dependencies`.
 
 ## Index
 
-* [@zplugins_declare_plugin_dependencies](#zpluginsdeclareplugindependencies)
-* [@zplugins_plugin_dependencies](#zpluginsplugindependencies)
+* [zplugins_declare_plugin_dependencies](#zpluginsdeclareplugindependencies)
+* [zplugins_plugin_dependencies](#zpluginsplugindependencies)
 
-### @zplugins_declare_plugin_dependencies
+### zplugins_declare_plugin_dependencies
 
 #### Arguments
 
 * **$1** (string): The plugin's name.
 * **$2** (string): An array of names of the plugins that the named plugin depends on.
 
-### @zplugins_plugin_dependencies
+### zplugins_plugin_dependencies
 
 #### Arguments
 

@@ -9,14 +9,13 @@ Plugin loading and unloading functions.
 
 ## Index
 
-* [@zplugins_load_all_from_sheldon](#zpluginsloadallfromsheldon)
-* [@zplugins_load_all](#zpluginsloadall)
-* [@zplugins_plugin_load](#zpluginspluginload)
-* [@zplugins_plugin_unload](#zpluginspluginunload)
-* [@zplugins_is_loaded](#zpluginsisloaded)
-* [@zplugins_loaded_plugin_names](#zpluginsloadedpluginnames)
+* [zplugins_load_all_from_sheldon](#zpluginsloadallfromsheldon)
+* [zplugins_load_all](#zpluginsloadall)
+* [zplugins_plugin_unload](#zpluginspluginunload)
+* [zplugins_is_loaded](#zpluginsisloaded)
+* [zplugins_loaded_plugin_names](#zpluginsloadedpluginnames)
 
-### @zplugins_load_all_from_sheldon
+### zplugins_load_all_from_sheldon
 
 TBD
 
@@ -24,9 +23,9 @@ _Function has no arguments._
 
 #### See also
 
-* [@zplugins_plugin_load](#zpluginspluginload)
+* [zplugins_plugin_load](#zpluginspluginload)
 
-### @zplugins_load_all
+### zplugins_load_all
 
 Load all plugins in the global array `zplugins`. This allows a similar experience to other
 plugin managers such as Oh-my-Zsh that use a global `plugins` array.
@@ -35,48 +34,9 @@ _Function has no arguments._
 
 #### See also
 
-* [@zplugins_plugin_load](#zpluginspluginload)
+* [zplugins_plugin_load](#zpluginspluginload)
 
-### @zplugins_plugin_load
-
-Load a plugin given a path and name. The path may be the the plugin's root file, or the directory
-containing the root file, and the name may be optional. The table below shows the **valid**
-combinations.
-
-| arg-1     | arg-2 | path                       | name          |
-|-----------|-------|----------------------------|---------------|
-| file-path | name  | file-path                  | name          |
-| file-path | ''    | file-path                  | {file-path:t} |
-| dir-path  | name  | dir-path/{name}.plugin.zsh | name          |
-
-Loading a plugin has a number of automatic registration activities, specifically:
-
-1. Initialize the plugin's context in Zstyle.
-2. Parse header fields from the plugin's source file into the context.
-3. Check for any dependencies declared previously and determine if they are already loaded.
-4. Add the plugin's `bin` directory to `$PATH` if it exists.
-5. Add the plugin's `functions` directory to `$FPATH` if it exists.
-6. Remember all functions in the `functions` directory, if it exists.
-7. Add to the loaded plugin list.
-
-#### Arguments
-
-* **$1** (path): Path to plugin file or directory.
-* **$2** (string): The plugin's name (optional).
-
-#### Exit codes
-
-* **0**: Named plugin was loaded successfully.
-* **1**: Invalid parameters.
-* **2**: Invalid plugin file.
-
-#### See also
-
-* [@zplugins_register_bin_dir](paths.md#zpluginsregisterbindir)
-* [@zplugins_register_function_dir](paths.md#zpluginsregisterfunctiondir)
-* [@zplugins_remember_fn](functions.md#zpluginsrememberfn)
-
-### @zplugins_plugin_unload
+### zplugins_plugin_unload
 
 Unload the named plugin. This unwinds all the automatic registration actions.
 
@@ -101,21 +61,21 @@ Unload the named plugin. This unwinds all the automatic registration actions.
 
 #### See also
 
-* [@zplugins_unfunction_all](functions.md#zpluginsunfunctionall)
-* [@zplugins_unalias_all](aliases.md#zpluginsunaliasall)
-* [@zplugins_unregister_bin_dir](paths.md#zpluginsunregisterbindir)
-* [@zplugins_remove_from_path](paths.md#zpluginsremovefrompath)
-* [@zplugins_unregister_function_dir](paths.md#zpluginsunregisterfunctiondir)
-* [@zplugins_remove_from_fpath](paths.md#zpluginsremovefrom_path)
+* [zplugins_unfunction_all](functions.md#zpluginsunfunctionall)
+* [zplugins_unalias_all](aliases.md#zpluginsunaliasall)
+* [zplugins_unregister_bin_dir](paths.md#zpluginsunregisterbindir)
+* [zplugins_remove_from_path](paths.md#zpluginsremovefrompath)
+* [zplugins_unregister_function_dir](paths.md#zpluginsunregisterfunctiondir)
+* [zplugins_remove_from_fpath](paths.md#zpluginsremovefrom_path)
 
-### @zplugins_is_loaded
+### zplugins_is_loaded
 
 Determine whether a named plugin is loaded.
 
 #### Example
 
 ```bash
-if @zplugins_is_loaded myplugin; then
+if zplugins_is_loaded myplugin; then
     echo "myplugin is loaded"
 else
     echo "myplugin is not loaded"
@@ -133,16 +93,16 @@ fi
 
 #### See also
 
-* [@zplugins_is_loaded](#zpluginsisloaded)
+* [zplugins_is_loaded](#zpluginsisloaded)
 
-### @zplugins_loaded_plugin_names
+### zplugins_loaded_plugin_names
 
 Return an array of plugin names as a string.
 
 #### Example
 
 ```bash
-typeset -s name_str="$(@zplugins_loaded_plugin_names)"
+typeset -s name_str="$(zplugins_loaded_plugin_names)"
 typeset -a names=( ${(z)name_str} )
 echo "Loaded plugins: ${(j:, :)names}."
 ```
@@ -155,5 +115,5 @@ _Function has no arguments._
 
 #### See also
 
-* [@zplugins_is_loaded](#zpluginsisloaded)
+* [zplugins_is_loaded](#zpluginsisloaded)
 

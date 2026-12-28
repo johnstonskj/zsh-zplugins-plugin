@@ -27,13 +27,9 @@ properties above.
 
 ## Index
 
-* [@zplugins_plugin_context_data](#zpluginsplugincontextdata)
+* [zplugins_plugin_context_data](#zpluginsplugincontextdata)
 
-## Plugin Context
-
-Plugin-specific context functions.
-
-### @zplugins_plugin_context_data
+### zplugins_plugin_context_data
 
 Return all context data for a specific plugin.
 

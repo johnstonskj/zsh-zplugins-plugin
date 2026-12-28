@@ -16,12 +16,12 @@ to allow for user input.
 
 ## Index
 
-* [@boolean_is_true](#booleanistrue)
-* [@boolean_is_truthy](#booleanistruthy)
-* [@boolean_is_false](#booleanisfalse)
-* [@boolean_is_valid](#booleanisvalid)
+* [boolean_is_true](#booleanistrue)
+* [boolean_is_truthy](#booleanistruthy)
+* [boolean_is_false](#booleanisfalse)
+* [boolean_is_valid](#booleanisvalid)
 
-### @boolean_is_true
+### boolean_is_true
 
 Test whether it's argument is a boolean _true_ value; values are `true`, `yes`, and `1`.
 
@@ -34,7 +34,7 @@ Test whether it's argument is a boolean _true_ value; values are `true`, `yes`, 
 * **0**: The value of `$1` **is** a truth value.
 * **1**: The value of `$1` is **not** a truth value.
 
-### @boolean_is_truthy
+### boolean_is_truthy
 
 Test whether it's argument is a _truthy_ value, basically _not false_.
 
@@ -47,7 +47,7 @@ Test whether it's argument is a _truthy_ value, basically _not false_.
 * **0**: The value of `$1` **is** a _truthy_ value.
 * **1**: The value of `$1` is **not** a _truthy_ value.
 
-### @boolean_is_false
+### boolean_is_false
 
 Test whether it's argument is a boolean _falsity_ value; values are `false`, `no`, and `0`.
 
@@ -60,7 +60,7 @@ Test whether it's argument is a boolean _falsity_ value; values are `false`, `no
 * **0**: The value of `$1` **is** a falsity value.
 * **1**: The value of `$1` is **not** a falsity value.
 
-### @boolean_is_valid
+### boolean_is_valid
 
 Test whether it's argument is valid boolean value.
 

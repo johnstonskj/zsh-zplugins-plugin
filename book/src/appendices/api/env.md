@@ -10,11 +10,11 @@ value in the plugin context to be restored on unload.
 
 ## Index
 
-* [@zplugins_normalize_zero](#zpluginsnormalizezero)
-* [@zplugins_envvar_save](#zpluginsenvvarsave)
-* [@zplugins_envvar_restore](#zpluginsenvvarrestore)
+* [zplugins_normalize_zero](#zpluginsnormalizezero)
+* [zplugins_envvar_save](#zpluginsenvvarsave)
+* [zplugins_envvar_restore](#zpluginsenvvarrestore)
 
-### @zplugins_normalize_zero
+### zplugins_normalize_zero
 
 Normalize the value of the `$0` variable as described in
 [zero-handling](https://wiki.zshell.dev/community/zsh_plugin_standard#zero-handling).
@@ -33,7 +33,7 @@ Normalize the value of the `$0` variable as described in
 
 * The normalized path value.
 
-### @zplugins_envvar_save
+### zplugins_envvar_save
 
 Save the state of the variable `VARNAME` in the global state variable `_OLD_VARNAME`.
 
@@ -46,7 +46,7 @@ Save the state of the variable `VARNAME` in the global state variable `_OLD_VARN
 
 * [@zplugins_envvar_restore](#zpluginsenvvarrestore)
 
-### @zplugins_envvar_restore
+### zplugins_envvar_restore
 
 Restore the state of the variable `VARNAME` from the global state variable `_OLD_VARNAME`.
 

@@ -20,8 +20,10 @@ This function will format the *context* for a loaded plugin. The context is a se
 maintained by the plugin manager about each plugin, tracking metadata and state. Each section
 includes a short introduction to describe how the particular data is set/managed.
 
-```bash
-❯ zps-context rust
+For example, executing `zps-context rust` will give a formatted version of the context for the
+rust plugin. The result would be similar to the following.
+
+```md
 # Zsh Plugin rust
 
 Plugin source in file `rust.plugin.zsh`, in directory
@@ -67,8 +69,10 @@ during initialization for faster run-time lookup.*
 This function wraps calls to the [shdoc](https://github.com/reconquest/shdoc) tool to produce
 structured documentation for a plugin.
 
-```bash
-❯ zps-doc rust            
+For example, executing `zps-doc rust` will give a formatted version of the public API
+documentation for the rust plugin. The result would be similar to the following.
+
+```md
 # Zsh Plugin : rust
 
 # @brief: Set environment variables for the Rust programming language.
@@ -109,9 +113,9 @@ _Function has no arguments._
 ## Function zps-loaded
 
 This function shows a list of all loaded plugins along with their brief description and version number.
+The result of the command `zps-loaded` would be similar to the following.
 
-```bash
-❯ zps-loaded            
+```md
 # Loaded Plugins
 
 | Name          | Description                                                              | Version |
@@ -151,4 +155,28 @@ This function shows a list of all loaded plugins along with their brief descript
 | vim           | Provide alias `vi` for Vim.                                              | 0.1.1   |
 | xcode         | Add Xcode command-line tools to path.                                    | 0.1.1   |
 | zoxide        | Initialize `zoxide` shell integration.                                   | 0.1.1   |
+```
+
+The set of displayed columns, but not the order, can be modified using command-line parameters.
+These can be seen using the `--help` flag, but allow addition of four more columns than the default
+shown above.
+
+```bash
+$ zps-loaded --help
+Usage: zps-loaded [OPTIONS]
+
+OPTIONS
+    -d --description      Include description column in output
+       --no-description   Exclude description column from output
+    -v --version          Include version column in output
+       --no-version       Exclude version column from output
+    -l --license          Include license expression column in output
+       --no-license       Exclude license expression column from output
+    -f --file             Include file name column in output
+       --no-file          Exclude file name column from output
+    -r --repository       Include repository URL column in output
+       --no-repository    Exclude repository URL column from output
+    -h --homepage         Include homepage URL column in output
+       --no-homepage      Exclude homepage URL column from output
+       --help             This help content
 ```

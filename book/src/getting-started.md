@@ -26,8 +26,8 @@ zplugins=(
     zoxide
 )
 
-@zplugins_load_all
+zplugins_load_all
 
 # Make this about the last thing...
-eval "$(@zplugins_deferred_eval_for_all_plugins)"
+eval "$(zplugins_deferred_eval_for_all_plugins)"
 ```

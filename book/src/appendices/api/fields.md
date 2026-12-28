@@ -9,12 +9,12 @@ the following example.
 
 ## Index
 
-* [@zplugins_plugin_repository](#zpluginspluginrepository)
-* [@zplugins_plugin_homepage](#zpluginspluginhomepage)
-* [@zplugins_plugin_version](#zpluginspluginversion)
-* [@zplugins_license](#zpluginslicense)
+* [zplugins_plugin_repository](#zpluginspluginrepository)
+* [zplugins_plugin_homepage](#zpluginspluginhomepage)
+* [zplugins_plugin_version](#zpluginspluginversion)
+* [zplugins_license](#zpluginslicense)
 
-### @zplugins_plugin_repository
+### zplugins_plugin_repository
 
 #### Arguments
 
@@ -24,7 +24,7 @@ the following example.
 
 * The value of the `@repository` header field.
 
-### @zplugins_plugin_homepage
+### zplugins_plugin_homepage
 
 #### Arguments
 
@@ -34,7 +34,7 @@ the following example.
 
 * The value of the `Homepage` header field.
 
-### @zplugins_plugin_version
+### zplugins_plugin_version
 
 #### Arguments
 
@@ -44,7 +44,7 @@ the following example.
 
 * The value of the `Version` header field.
 
-### @zplugins_license
+### zplugins_license
 
 #### Arguments
 

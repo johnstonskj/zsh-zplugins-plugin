@@ -15,15 +15,15 @@ Generic definitions for exit codes and predicates.
 
 ## Index
 
-* [@is_success](#issuccess)
-* [@is_not_success](#isnotsuccess)
-* [@is_error](#iserror)
-* [@is_argument_error](#isargumenterror)
-* [@is_execution_error](#isexecutionerror)
-* [@is_already_exists_error](#isalreadyexistserror)
-* [@is_not_found_error](#isnotfounderror)
+* [is_success](#issuccess)
+* [is_not_success](#isnotsuccess)
+* [is_error](#iserror)
+* [is_argument_error](#isargumenterror)
+* [is_execution_error](#isexecutionerror)
+* [is_already_exists_error](#isalreadyexistserror)
+* [is_not_found_error](#isnotfounderror)
 
-### @is_success
+### is_success
 
 Test whether it's argument equals `EC_SUCCESS`.
 
@@ -36,7 +36,7 @@ Test whether it's argument equals `EC_SUCCESS`.
 * **0**: The value of `$1` **is** equal to `EC_SUCCESS`.
 * **1**: The value of `$1` is **not** equal to `EC_SUCCESS`.
 
-### @is_not_success
+### is_not_success
 
 Test whether it's argument **does not** equal `EC_SUCCESS`.
 
@@ -49,7 +49,7 @@ Test whether it's argument **does not** equal `EC_SUCCESS`.
 * **0**: The value of `$1` is **not** equal to `EC_SUCCESS`.
 * **1**: The value of `$1` **is** equal to `EC_SUCCESS`.
 
-### @is_error
+### is_error
 
 Test whether it's argument equals `EC_ERROR`.
 
@@ -62,7 +62,7 @@ Test whether it's argument equals `EC_ERROR`.
 * **0**: The value of `$1` **is** equal to `EC_ERROR`.
 * **1**: The value of `$1` is **not** equal to `EC_ERROR`.
 
-### @is_argument_error
+### is_argument_error
 
 Test whether it's argument equals `EC_ARG_ERROR`.
 
@@ -75,7 +75,7 @@ Test whether it's argument equals `EC_ARG_ERROR`.
 * **0**: The value of `$1` **is** equal to `EC_ARG_ERROR`.
 * **1**: The value of `$1` is **not** equal to `EC_ARG_ERROR`.
 
-### @is_execution_error
+### is_execution_error
 
 Test whether it's argument equals `EC_EXEC_ERROR`.
 
@@ -88,7 +88,7 @@ Test whether it's argument equals `EC_EXEC_ERROR`.
 * **0**: The value of `$1` **is** equal to `EC_EXEC_ERROR`.
 * **1**: The value of `$1` is **not** equal to `EC_EXEC_ERROR`.
 
-### @is_already_exists_error
+### is_already_exists_error
 
 Test whether it's argument equals `EC_EXISTS_ERROR`.
 
@@ -101,7 +101,7 @@ Test whether it's argument equals `EC_EXISTS_ERROR`.
 * **0**: The value of `$1` **is** equal to `EC_EXISTS_ERROR`.
 * **1**: The value of `$1` is **not** equal to `EC_EXISTS_ERROR`.
 
-### @is_not_found_error
+### is_not_found_error
 
 Test whether it's argument equals `EC_NOT_FOUND_ERROR`.
 

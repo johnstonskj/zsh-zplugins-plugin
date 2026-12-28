@@ -14,10 +14,10 @@ bloat startup files with a list of definitions.
 
 ## Index
 
-* [@zplugins_define_alias](#zpluginsdefinealias)
-* [@zplugins_unalias_all](#zpluginsunaliasall)
+* [zplugins_define_alias](#zpluginsdefinealias)
+* [zplugins_unalias_all](#zpluginsunaliasall)
 
-### @zplugins_define_alias
+### zplugins_define_alias
 
 Define the alias (name and value) and add the alias name to the plugin's context
 to allow it's removal later. Generally this is called by the plugin's init
@@ -40,7 +40,7 @@ function.
 
 * [@zplugins_unalias_all](#zpluginsunaliasall)
 
-### @zplugins_unalias_all
+### zplugins_unalias_all
 
 Remove all aliases remembered for the named plugin. Usually this is called by
 the plugin's unload function.
