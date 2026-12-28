@@ -13,7 +13,7 @@
 echo Hello World
 ```
 
-## Miniml Plugin Skeleton
+## Minimal Managed Plugin
 
 ```bash
 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
@@ -25,28 +25,24 @@ echo Hello World
 
 ###############################################################################
 # Globals Variables.
-#
 
 typeset -gi EC_SUCCESS
 
 ###############################################################################
 # Plugin lifecycle functions.
-#
 
-#
 # @description Currently this plugin has no initialization logic.
 # @noargs
 #
-foo_plugin_init() {
+hello_plugin_init() {
     builtin emulate -L zsh
 
     return ${EC_SUCCESS}
 }
 
-#
 # @description Currently this plugin has no unload logic.
 # @noargs
-foo_plugin_unload() {
+hello_plugin_unload() {
     builtin emulate -L zsh
 
     return ${EC_SUCCESS}
@@ -64,20 +60,22 @@ foo_plugin_unload() {
 #
 # ### Variables
 #
-# * **ASTRONOMICAL_BODY**; 
+# * **ASTRONOMICAL_BODY**; the name of the body to greet.
 #
 
 ###############################################################################
 # Globals Variables.
-#
 
 typeset -gi EC_SUCCESS
 typeset -g ASTRONOMICAL_BODY
 
 ###############################################################################
 # Plugin lifecycle functions.
-#
 
+#
+# @description Store the `ASTRONOMICAL_BODY` and issue a greeting
+# @noargs
+#
 hello_plugin_init() {
     builtin emulate -L zsh
 
@@ -88,6 +86,10 @@ hello_plugin_init() {
     return ${EC_SUCCESS}
 }
 
+#
+# @description Restore the `ASTRONOMICAL_BODY` and issue a farewell
+# @noargs
+#
 hello_plugin_unload() {
     builtin emulate -L zsh
 
@@ -106,51 +108,48 @@ TBD
 zplugins_declare_plugin_dependencies hello shlog
 ```
 
+```bash
+#
+# @description Store the `ASTRONOMICAL_BODY` and issue a greeting
+# @noargs
+#
+hello_plugin_init() {
+    builtin emulate -L zsh
+
+    log_trace "Saving ASTRONOMICAL_BODY; '${ASTRONOMICAL_BODY}' || 'World'"
+
+    zplugins_envvar_save hello ASTRONOMICAL_BODY
+    ASTRONOMICAL_BODY="${ASTRONOMICAL_BODY:-World}"
+    echo "Hello ${ASTRONOMICAL_BODY}"
+
+    return ${EC_SUCCESS}
+}
+```
+
 ## Plugin Functions
 
 TBD
 
 ```bash
-function hello_do_something() {
+function _hello_greeting() {
+    local prefix="${1}"
+    log_trace "_greeting '${ASTRONOMICAL_BODY}' with '${prefix}'"
+    echo "${prefix} ${ASTRONOMICAL_BODY}"
     return 0
 }
-zplugins_remember_fn hello hello_do_something
+zplugins_remember_fn hello hello_say_hello
+
+function hello_say_hello() {
+    return _hello_greeting Hello
+}
+zplugins_remember_fn hello hello_say_hello
+
+function hello_say_goodbye() {
+    return _hello_greeting Goodbye
+}
+zplugins_remember_fn hello hello_say_goodbye
 ```
 
-## Binary Directories
+## Define Aliases
 
 TBD
-
-## Function Directories
-
-TBD
-
-## Generate Completion
-
-TBD
-
-```bash
-completion_generate_local_file_from starship completions zsh
-```
-
-## Deferred Evaluation
-
-TBD
-
-```bash
-zplugins_register_deferred_eval starship '$(starship init zsh)'
-```
-
-```bash
-eval "$(zplugins_deferred_eval_for_all_plugins)"
-```
-
-```bash
-for plugin in zplugins shlog paths xdg bat starship zoxide ; do
-    local eval_expr="$(zplugins_deferred_eval_for_plugin ${plugin})"
-    if [[ -n "${eval_expr}" ]]; then
-        _zplugins_log_trace ${plugin} "running deferred evaluation expression '${eval_expr}'"
-        eval "eval \"${eval_expr}\""
-    fi
-done
-```
