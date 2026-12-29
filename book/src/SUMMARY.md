@@ -27,4 +27,5 @@
   - [module manager](./appendices/api/manager.md)
   - [module paths](./appendices/api/paths.md)
   - [module profile](./appendices/api/profile.md)
+  - [module remotes](./appendices/api/remotes.md)
 - [Appendix: My Startup Files](./appendices/dot-files.md)

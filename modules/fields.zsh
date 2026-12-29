@@ -11,11 +11,14 @@
 # @example
 #    #
 #    # @name PINAME
-#    # @description ONE_LINE_DESCRIPTION
+#    # @brief ONE_LINE_DESCRIPTION
 #    # @repository URL
 #    # @homepage URL
 #    # @version SEMVER
 #    # @license LICENSE_EXPR
+#    # @description
+#    #
+#    # LONG_DESCRIPTION
 #    #
 #
 

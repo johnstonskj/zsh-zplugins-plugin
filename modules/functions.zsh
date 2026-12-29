@@ -8,8 +8,9 @@
 # Public Functions
 
 #
-# @description Add the function to the list tracked for the named plugin to allow
-#   it's removal later.
+# @description 
+#
+# Add the function to the list tracked for the named plugin to allow it's removal later.
 #
 # @arg $1 string The plugin's name.
 # @arg $2 string The name of the function to remember.
@@ -40,7 +41,7 @@ zplugins_remember_fn() {
 zplugins_remember_fn zplugins zplugins_remember_fn
 
 #
-# @description
+# @description 
 #
 # Remove all functions remembered for the named plugin.
 #

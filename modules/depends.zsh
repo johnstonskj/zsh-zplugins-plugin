@@ -14,7 +14,11 @@
 # Public Functions
 
 #
+# @description
+#
 # Called by a plugin during loading, prior to initialization, to declare dependencies.
+#
+# Generally this is called by the plugin's init function.
 #
 # @arg $1 string The plugin's name.
 # @arg $2 string An array of names of the plugins that the named plugin depends on.
@@ -28,6 +32,8 @@ zplugins_declare_plugin_dependencies() {
 }
 zplugins_remember_fn zplugins zplugins_declare_plugin_dependencies
 
+#
+# @description
 #
 # Retrieve the array of dependencies declared for the provided plugin.
 #

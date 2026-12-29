@@ -313,6 +313,7 @@ _zplugins_load_all_from() {
 zplugins_remember_fn zplugins _zplugins_load_all_from
 
 # @internal
+#
 # @description
 #
 # Load all the plugins required for initial execution of the plugin manager. These plugins are
@@ -344,6 +345,7 @@ zplugins_remember_fn zplugins _zplugins_load_bootstrap_plugins
 
 #
 # @internal
+#
 # @description
 #
 # Add the named plugin to the loaded plugin list, and update the plugin manager.
@@ -371,6 +373,7 @@ zplugins_remember_fn zplugins _zplugins_add_loaded_plugin
 
 #
 # @internal
+#
 # @description
 #
 # Remove the named plugin from the loaded plugin list, and update the plugin manager.
@@ -398,6 +401,7 @@ zplugins_remember_fn zplugins _zplugins_add_loaded_plugin
 
 #
 # @internal
+#
 # @description
 #
 # @arg $1 string The plugin's name.
@@ -429,6 +433,7 @@ zplugins_remember_fn zplugins _zplugins_find_load_path
 
 #
 # @internal
+#
 # @description
 #
 # Takes an array of plugin name/path pairs and loads each in turn. The string may contain
@@ -472,6 +477,7 @@ zplugins_remember_fn zplugins _zplugins_load_all_inner
 
 #
 # @internal
+#
 # @description
 #
 # @arg $1 string The plugin's name.

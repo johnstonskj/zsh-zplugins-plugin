@@ -99,5 +99,6 @@ plugin sources without explicit paths.
 * [manager](./manager.md)
 * [paths](./paths.md)
 * [profile](./profile.md)
+* [remotes](./remotes.md)
 
 

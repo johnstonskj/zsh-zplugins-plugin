@@ -33,12 +33,22 @@ typeset -g ZPLUGINS_LOG=${ZPLUGINS_LOG:-${_ZPLOG_LEVEL_ERROR}}
 typeset -g ZPLUGINS_LOG_FILE=${ZPLUGINS_LOG_FILE:-}
 
 ###################################################################################################
-# Plugin-Public Func[ions]
+# @section Plugin-Public Functions
+#
+# @description
+#
+# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# by any other plugin.
+#
 
 #
 # @description
 #
-# @arg $1 string plugin name
+# Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
 #
 _zplugins_log_error() {
     local plugin_name="${1}"
@@ -47,7 +57,15 @@ _zplugins_log_error() {
 }
 # zplugins_remember_fn zplugins _zplugins_log_error
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_WARNING`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_log_warning() {
     local plugin_name="${1}"
     shift
@@ -55,7 +73,15 @@ _zplugins_log_warning() {
 }
 # zplugins_remember_fn zplugins _zplugins_log_warning
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_INFO`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_log_info() {
     local plugin_name="${1}"
     shift
@@ -63,7 +89,15 @@ _zplugins_log_info() {
 }
 # zplugins_remember_fn zplugins _zplugins_log_info
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_DEBUG`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_log_debug() {
     local plugin_name="${1}"
     shift
@@ -71,7 +105,15 @@ _zplugins_log_debug() {
 }
 # zplugins_remember_fn zplugins _zplugins_log_debug
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_TRACE`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_log_trace() {
     local plugin_name="${1}"
     shift
@@ -79,14 +121,30 @@ _zplugins_log_trace() {
 }
 # zplugins_remember_fn zplugins _zplugins_log_trace
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_logfmt_array() {
     local name=$1
     printf '%s' "( ${(P)name[*]} )"
 }
 # zplugins_remember_fn zplugins _zplugins_logfmt_array
 
-# @internal
+#
+# @description
+#
+# Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
+# provided message.
+#
+# @arg $1 string The source plugin's name
+# @arg $@ any The content of the log message
+#
 _zplugins_logfmt_assoc_array() {
     local name=$1
     local -a out=()
@@ -107,20 +165,27 @@ _zplugins_logfmt_assoc_array() {
 ###################################################################################################
 # Private Functions
 
+#
 # @internal
+#
+# @description
+#
+# Parse the environment variable `ZPLUGINS_LOG` into a canonical integer form. The variable allows
+# for both the integer form and a readable name such as `error` or `debug`.
+#
 _zplugins_log_level() {
-    case ${ZPLUGINS_LOG} in
-        0|off|OFF)
+    case ${ZPLUGINS_LOG:l} in
+        0|off)
             printf '%s' ${_ZPLOG_LEVEL_OFF} ;;
-        1|error|ERROR)
+        1|error)
             printf '%s' ${_ZPLOG_LEVEL_ERROR} ;;
-        2|warning|WARNING)
+        2|warning|warn)
             printf '%s' ${_ZPLOG_LEVEL_WARNING} ;;
-        3|info|INFO)
+        3|information|info)
             printf '%s' ${_ZPLOG_LEVEL_INFO} ;;
-        4|debug|DEBUG)
+        4|debug)
             printf '%s' ${_ZPLOG_LEVEL_DEBUG} ;;
-        5|trace|TRACE)
+        5|trace)
             printf '%s' ${_ZPLOG_LEVEL_TRACE} ;;
         *)
             printf '%s' ${_ZPLOG_LEVEL_ERROR} ;;
@@ -160,6 +225,13 @@ _zplugins_log() {
 }
 # zplugins_remember_fn zplugins _zplugins_log
 
+#
+# @internal
+#
+# @description 
+#
+# Called by the plugin manager to unload and unset any global state.
+#
 _zplugins_log_module_unload() {
     typeset +r _ZPLOG_LEVEL_OFF
     unset _ZPLOG_LEVEL_OFF

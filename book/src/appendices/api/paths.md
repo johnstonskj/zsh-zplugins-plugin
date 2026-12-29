@@ -29,6 +29,9 @@ Plugin directory and file paths.
 
 ### zplugins_plugin_dir
 
+Return a plugin's fully qualified directory path, this is the directory containing the plugin
+main file.
+
 #### Arguments
 
 * **$1** (string): The plugin's directory.
@@ -37,7 +40,13 @@ Plugin directory and file paths.
 
 * The plugin's fully qualified directory path.
 
+#### See also
+
+* [zplugins_plugin_file](#zpluginspluginfile)
+
 ### zplugins_plugin_file
+
+Return a plugin's main file name only.
 
 #### Arguments
 
@@ -62,11 +71,17 @@ Register the plugin's `bin` sub-directory, if it exists, as described in
 
 ### zplugins_unregister_bin_dir
 
+Unregister the plugin's `bin` sub-directory, if it was present in the context.
+
 #### Arguments
 
 * **$1** (string): The plugin's name.
 
 ### zplugins_plugin_bin_dir
+
+Return a fully qualified path representing the binary directory within a plugin. This function
+takes an argument to create the directory if it doesn't exist, but does not register the
+resulting directory.
 
 #### Arguments
 
@@ -92,11 +107,17 @@ Register the plugin's `function` sub-directory, if it exists, as described in
 
 ### zplugins_unregister_function_dir
 
+Unregister the plugin's `function` sub-directory, if it was present in the context.
+
 #### Arguments
 
 * **$1** (string): The plugin's name.
 
 ### zplugins_plugin_functions_dir
+
+Return a fully qualified path representing the function directory within a plugin. This function
+takes an argument to create the directory if it doesn't exist, but does not register the
+resulting directory.
 
 #### Arguments
 

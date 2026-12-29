@@ -14,7 +14,9 @@
 # Public Functions
 
 #
-# @description Normalize the value of the `$0` variable as described in
+# @description 
+#
+# Normalize the value of the `$0` variable as described in
 # [zero-handling](https://wiki.zshell.dev/community/zsh_plugin_standard#zero-handling).
 #
 # @arg $1 string The plugin's name.
@@ -34,7 +36,11 @@ zplugins_normalize_zero() {
 zplugins_remember_fn zplugins zplugins_normalize_zero
 
 #
-# @description Save the state of the variable `VARNAME` in the global state variable `_OLD_VARNAME`.
+# @description 
+#
+# Save the state of the variable `VARNAME`.
+#
+# Variable values are stored in the plugin context with the name `old-VARNAME`.
 # 
 # @arg $1 string The plugin's name.
 # @arg $2 string Name of the environment variable to save.
@@ -52,12 +58,14 @@ zplugins_envvar_save() {
 zplugins_remember_fn zplugins zplugins_envvar_save
 
 #
-# @description Restore the state of the variable `VARNAME` from the global state variable `_OLD_VARNAME`.
+# @description 
+#
+# Restore the original state of the variable `VARNAME`.
+#
+# Variable values are stored in the plugin context with the name `old-VARNAME`.
 #
 # @arg $1 string The plugin's name.
 # @arg $2 string Name of the environment variable to restore.
-#
-# @set {NAME} any Restore to original value.
 #
 # @see @zplugins_envvar_save
 #

@@ -56,10 +56,16 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 #
 # @description
 #
-# Return the context path for the named plugin. This is the specific Zstyle
+# Return the context path for the named plugin. This is the specific Zstyle path used as a prefix
+# for a specific plugin's context data.
 #
 # @arg $1 string The plugin's name.
 # @stdout The context path for the named plugin.
+#
+# @example
+#   echo $(zplugins_plugin_context hello)
+#
+# This example will output ":zplugins:plugins:hello"
 #
 zplugins_plugin_context() {
     builtin emulate -L zsh
@@ -73,7 +79,7 @@ zplugins_remember_fn zplugins zplugins_plugin_context
 #
 # @description
 #
-# Return all context data for a specific plugin.
+# Return all context data stored for a specific plugin.
 #
 # @arg $1 string The plugin's name.
 # @stdout The complete context data for the named plugin.
@@ -89,9 +95,24 @@ zplugins_plugin_context_data() {
 zplugins_remember_fn zplugins zplugins_plugin_context_data
 
 ###################################################################################################
-# Private Functions
+# @section Plugin-Public Functions
+#
+# @description
+#
+# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# by any other plugin.
+#
 
-# @internal
+#
+# @description
+#
+# Get a non-plugin scoped context value.
+#
+# Note: This is an **internal** function used across the zplugin manager, it should not be used
+# by any other plugin.
+# 
+# @arg $1 string The name of the context field.
+#
 _zplugins_ctx_get() {
     local style_name="${1}"
     local style_value
@@ -100,7 +121,17 @@ _zplugins_ctx_get() {
 }
 zplugins_remember_fn zplugins _zplugins_ctx_get
 
-# @internal
+#
+# @description
+#
+# Set a non-plugin scoped context value.
+#
+# Note: This is an **internal** function used across the zplugin manager, it should not be used
+# by any other plugin.
+# 
+# @arg $1 string The name of the context field.
+# @arg $2 any The value to set.
+#
 _zplugins_ctx_set() {
     local style_name="${1}"
     local style_value="${2}"
@@ -109,7 +140,17 @@ _zplugins_ctx_set() {
 }
 zplugins_remember_fn zplugins _zplugins_ctx_set
 
-# @internal
+#
+# @description
+#
+# Get a plugin scoped context value.
+#
+# Note: This is an **internal** function used across the zplugin manager, it should not be used
+# by any other plugin.
+# 
+# @arg $1 string The name of the plugin.
+# @arg $2 string The name of the context field.
+#
 _zplugins_plugin_ctx_get() {
     local plugin_name="${1}";
     local style_name="${2}"
@@ -121,7 +162,18 @@ _zplugins_plugin_ctx_get() {
 }
 zplugins_remember_fn zplugins _zplugins_plugin_ctx_get
 
-# @internal
+#
+# @description
+#
+# Set a plugin scoped context value.
+#
+# Note: This is an **internal** function used across the zplugin manager, it should not be used
+# by any other plugin.
+# 
+# @arg $1 string The name of the plugin.
+# @arg $2 string The name of the context field.
+# @arg $2 any The value to set.
+#
 _zplugins_plugin_ctx_set() {
     local plugin_name="${1}"
     local style_name="${2}"

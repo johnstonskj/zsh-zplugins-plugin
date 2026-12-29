@@ -4,8 +4,7 @@ Track plugin-defined functions.
 
 ## Overview
 
-Add the function to the list tracked for the named plugin to allow
-it's removal later.
+Add the function to the list tracked for the named plugin to allow it's removal later.
 
 ## Index
 
@@ -14,8 +13,7 @@ it's removal later.
 
 ### zplugins_remember_fn
 
-Add the function to the list tracked for the named plugin to allow
-it's removal later.
+Add the function to the list tracked for the named plugin to allow it's removal later.
 
 #### Arguments
 

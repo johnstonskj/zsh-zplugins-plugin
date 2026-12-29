@@ -25,8 +25,33 @@ value for this name is determined from the following steps.
 
 This module defines the following variables:
 
-* **ZPLUGINS_PROFILE**: The profile name that can be used to conditionally
+* **`ZPLUGINS_PROFILE`**: The profile name that can be used to conditionally
 load modules, based on the active profile. Typically 'home', 'work', or
 'default'.
 
+## Index
+
+* [zplugins_active_profile](#zpluginsactiveprofile)
+* [_zplugins_profile_discovery](#zpluginsprofilediscovery)
+
+### zplugins_active_profile
+
+This return the currently active profile name.
+
+_Function has no arguments._
+
+#### Output on stdout
+
+* The active profile name.
+
+## Plugin-Public Functions
+
+These are all **internal** functions used across the zplugin plugin, it should **not** be used
+by any other plugin.
+
+### _zplugins_profile_discovery
+
+Determine the current profile name from the known environment variable and file locations.
+
+_Function has no arguments._
 

@@ -9,10 +9,21 @@ the following example.
 
 ## Index
 
+* [zplugins_short_description](#zpluginsshortdescription)
 * [zplugins_plugin_repository](#zpluginspluginrepository)
 * [zplugins_plugin_homepage](#zpluginspluginhomepage)
 * [zplugins_plugin_version](#zpluginspluginversion)
-* [zplugins_license](#zpluginslicense)
+* [zplugins_plugin_license](#zpluginspluginlicense)
+
+### zplugins_short_description
+
+#### Arguments
+
+* **$1** (string): The plugin's name.
+
+#### Output on stdout
+
+* The value of the `@brief` header field.
 
 ### zplugins_plugin_repository
 
@@ -44,7 +55,7 @@ the following example.
 
 * The value of the `Version` header field.
 
-### zplugins_license
+### zplugins_plugin_license
 
 #### Arguments
 

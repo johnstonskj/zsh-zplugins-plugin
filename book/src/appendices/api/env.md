@@ -35,7 +35,9 @@ Normalize the value of the `$0` variable as described in
 
 ### zplugins_envvar_save
 
-Save the state of the variable `VARNAME` in the global state variable `_OLD_VARNAME`.
+Save the state of the variable `VARNAME`.
+
+Variable values are stored in the plugin context with the name `old-VARNAME`.
 
 #### Arguments
 
@@ -48,16 +50,14 @@ Save the state of the variable `VARNAME` in the global state variable `_OLD_VARN
 
 ### zplugins_envvar_restore
 
-Restore the state of the variable `VARNAME` from the global state variable `_OLD_VARNAME`.
+Restore the original state of the variable `VARNAME`.
+
+Variable values are stored in the plugin context with the name `old-VARNAME`.
 
 #### Arguments
 
 * **$1** (string): The plugin's name.
 * **$2** (string): Name of the environment variable to restore.
-
-#### Variables set
-
-* **{NAME}** (any): Restore to original value.
 
 #### See also
 

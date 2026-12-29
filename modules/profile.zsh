@@ -39,11 +39,34 @@ typeset -gi EC_SUCCESS
 typeset -g ZPLUGINS_PROFILE
 
 ###################################################################################################
-# Private Functions
+# Public Functions
 
-# 
-# @description Determine the current profile name from the known environment variable
-#   and file locations.
+#
+# @description
+#
+# This return the currently active profile name.
+#
+# @noargs
+# @stdout The active profile name.
+#
+zplugins_active_profile() {
+    echo "${ZPLUGINS_PROFILE}"
+}
+zplugins_remember_fn zplugins zplugins_active_profile
+
+###################################################################################################
+# @section Plugin-Public Functions
+#
+# @description
+#
+# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# by any other plugin.
+#
+
+#
+# @description
+#
+# Determine the current profile name from the known environment variable and file locations.
 #
 # @noargs
 #
@@ -63,19 +86,3 @@ _zplugins_profile_discovery() {
     return ${EC_SUCCESS}
 }
 zplugins_remember_fn zplugins _zplugins_profile_discovery
-
-#
-###################################################################################################
-# Public Functions
-
-# @description
-#
-# This return the currently active profile name.
-#
-# @noargs
-# @stdout The active profile name.
-#
-zplugins_active_profile() {
-    echo "${ZPLUGINS_PROFILE}"
-}
-zplugins_remember_fn zplugins zplugins_active_profile

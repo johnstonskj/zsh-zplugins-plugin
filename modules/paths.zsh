@@ -9,8 +9,15 @@
 # @description Plugin directory and file paths.
 
 #
+# @description
+#
+# Return a plugin's fully qualified directory path, this is the directory containing the plugin
+# main file.
+#
 # @arg $1 string The plugin's directory.
 # @stdout The plugin's fully qualified directory path.
+#
+# @see zplugins_plugin_file
 #
 zplugins_plugin_dir() {
     builtin emulate -L zsh
@@ -21,6 +28,10 @@ zplugins_plugin_dir() {
 }
 zplugins_remember_fn zplugins zplugins_plugin_dir
 
+#
+# @description
+#
+# Return a plugin's main file name only.
 #
 # @arg $1 string The plugin's file name.
 # @stdout The plugin's main file name.
@@ -58,6 +69,10 @@ zplugins_register_bin_dir() {
 zplugins_remember_fn zplugins zplugins_register_bin_dir
 
 #
+# @description
+#
+# Unregister the plugin's `bin` sub-directory, if it was present in the context.
+#
 # @arg $1 string The plugin's name.
 #
 zplugins_unregister_bin_dir() {
@@ -71,6 +86,12 @@ zplugins_unregister_bin_dir() {
 }
 zplugins_remember_fn zplugins zplugins_unregister_bin_dir
 
+#
+# @description
+#
+# Return a fully qualified path representing the binary directory within a plugin. This function
+# takes an argument to create the directory if it doesn't exist, but does not register the
+# resulting directory.
 #
 # @arg $1 string The plugin's name.
 # @arg $2 boolean Whether to create the directory if it doesn't exist.
@@ -125,6 +146,10 @@ zplugins_register_function_dir() {
 zplugins_remember_fn zplugins zplugins_register_function_dir
 
 #
+# @description
+#
+# Unregister the plugin's `function` sub-directory, if it was present in the context.
+#
 # @arg $1 string The plugin's name.
 #
 zplugins_unregister_function_dir() {
@@ -145,6 +170,12 @@ zplugins_unregister_function_dir() {
 }
 zplugins_remember_fn zplugins zplugins_unregister_function_dir
 
+#
+# @description
+#
+# Return a fully qualified path representing the function directory within a plugin. This function
+# takes an argument to create the directory if it doesn't exist, but does not register the
+# resulting directory.
 #
 # @arg $1 string The plugin's name.
 # @arg $2 boolean Whether to create the directory if it doesn't exist.

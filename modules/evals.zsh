@@ -13,11 +13,13 @@
 # Public Functions
 
 #
-# @description Add the eval expression to the plugin for evaluation at zshrc completion. This
-#   function is used when the plugin name is the same as the command to execute later.
+# @description 
+#
+# Add the eval expression to the plugin for evaluation at zshrc completion. This
+# function is used when the plugin name is the same as the command to execute later.
 #
 # @arg $1 string The plugin's name, also taken to be the executable to call.
-# @arg $* string The arguments for the deferred command.
+# @arg $@ string The arguments for the deferred command.
 #
 # @example
 #   zplugins_register_deferred_self starship init zsh
@@ -34,10 +36,12 @@ zplugins_register_deferred_self() {
 zplugins_remember_fn zplugins zplugins_register_deferred_self
 
 #
-# @description Add the eval expression to the plugin for evaluation at zshrc completion.
+# @description 
+#
+# Add the eval expression to the plugin for evaluation at zshrc completion.
 #
 # @arg $1 string The plugin's name.
-# @arg $2 string The expression to eval.
+# @arg $@ string The expression to eval.
 #
 # @example
 #   zplugins_register_deferred_self intelli_shell intelli-shell --zsh
@@ -58,7 +62,9 @@ zplugins_register_deferred_eval() {
 zplugins_remember_fn zplugins zplugins_register_deferred_eval
 
 #
-# @description Remove the eval expression to the plugin for evaluation at zshrc completion.
+# @description 
+#
+# Remove the eval expression to the plugin for evaluation at zshrc completion.
 #
 # @arg $1 string The plugin's name.
 #
@@ -74,7 +80,9 @@ zplugins_unregister_deferred_eval() {
 zplugins_remember_fn zplugins zplugins_unregister_deferred_eval
 
 #
-# @description Returns success if the plugin has a registered deferred evaluation expression.
+# @description 
+#
+# Returns success if the plugin has a registered deferred evaluation expression.
 #
 # @arg $1 string The plugin's name.
 #
@@ -88,7 +96,9 @@ zplugins_plugin_has_deferred_eval() {
 zplugins_remember_fn zplugins zplugins_plugin_has_deferred_eval
 
 #
-# @description Returns the plugin's registered deferred evaluation expression.
+# @description 
+#
+# Returns the plugin's registered deferred evaluation expression.
 #
 # @arg $1 string The plugin's name.
 # @stdout An eval-able expression.
@@ -104,7 +114,9 @@ zplugins_deferred_eval_for_plugin() {
 zplugins_remember_fn zplugins @zplugins_deferred_eval_for_plugin
 
 #
-# @description Returns an expression containing all loaded plugin's registered deferred evaluation expression.
+# @description 
+#
+# Returns an expression containing all loaded plugin's registered deferred evaluation expression.
 #
 # @stdout An eval-able expression.
 #

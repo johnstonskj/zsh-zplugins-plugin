@@ -21,40 +21,13 @@ typeset -gir SC_LOCAL_IS_AHEAD=2
 typeset -gir SC_ERROR=3
 
 ###################################################################################################
-# Private Functions
-
+# @section Plugin-Public Functions
 #
-# @internal
 # @description
 #
-# Error-handling/reporting wrapper around `git`.
+# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# by any other plugin.
 #
-# @exitcode 0  git command finished successfully (`EC_SUCCESS`).
-# @exitcode 3  error executing git, pushd, or popd (`EC_EXEC_ERROR`).
-#
-_zplugins_remote_git() {
-    local command="${1}"
-    local repo_path="${2}"
-    shift 2
-    local git_args=${@}
-
-    pushd "${repo_path}" >/dev/null 2>&1 || return ${EC_EXEC_ERROR}
-
-    git "$command" ${git_args}
-    local errno=$?
-    if ! errno ; then
-        log_error "git failed to execute command '${command}', arguments: ${git_args}, error: $errno"
-        return ${EC_EXEC_ERROR}
-    fi
-
-    popd >/dev/null 2>&1 || return ${EC_EXEC_ERROR}
-
-    return ${EC_SUCCESS}
-}
-zplugins_remember_fn zplugins _zplugins_remote_git
-
-###################################################################################################
-# Public Functions
 
 #
 # @description
@@ -66,7 +39,7 @@ zplugins_remember_fn zplugins _zplugins_remote_git
 # @exitcode 4  repository path cannot be an existing file or directory for clone (`EC_EXISTS_ERROR`).
 # @exitcode 5  repository path parent is not an existing directory for clone (`EC_NOT_FOUND_ERROR`).
 #
-zplugins_remote_clone() {
+_zplugins_remote_clone() {
     local repository="${1}"
     local local_name="${2}"
     local local_path="${3:-ZPLUGINS_PLUGIN_HOME}"
@@ -83,7 +56,7 @@ zplugins_remote_clone() {
         return _zplugins_remote_git clone "${repository}"
     fi
 }
-zplugins_remember_fn zplugins zplugins_remote_clone
+zplugins_remember_fn zplugins _zplugins_remote_clone
 
 #
 # @description
@@ -95,7 +68,7 @@ zplugins_remember_fn zplugins zplugins_remote_clone
 # @exitcode 2  local repository is ahead of upstream, ERROR (`SC_LOCAL_IS_AHEAD`).
 # @exitcode 3  other error (`SC_ERROR`).
 #
-zplugins_remote_status() {
+_zplugins_remote_status() {
     local plugin_path="${1}"
     local exit_status
     
@@ -131,7 +104,7 @@ zplugins_remote_status() {
 
     return ${exit_status}
 }
-zplugins_remember_fn zplugins zplugins_remote_status
+zplugins_remember_fn zplugins _zplugins_remote_status
 
 #
 # @description
@@ -142,7 +115,7 @@ zplugins_remember_fn zplugins zplugins_remote_status
 # @exitcode 2  the provided plugin path is not a git repository (`EC_ARG_ERROR`).
 # @exitcode 3  error executing git, pushd, or popd (`EC_EXEC_ERROR`).
 #
-zplugins_remote_update() {
+_zplugins_remote_update() {
     local plugin_path="${1}"
     local exit_status
     
@@ -153,8 +126,49 @@ zplugins_remote_update() {
         return ${EC_ARG_ERROR}
     fi
 }
-zplugins_remember_fn zplugins zplugins_remote_update
+zplugins_remember_fn zplugins _zplugins_remote_update
 
+###################################################################################################
+# Private Functions
+
+#
+# @internal
+#
+# @description
+#
+# Error-handling/reporting wrapper around `git`.
+#
+# @exitcode 0  git command finished successfully (`EC_SUCCESS`).
+# @exitcode 3  error executing git, pushd, or popd (`EC_EXEC_ERROR`).
+#
+_zplugins_remote_git() {
+    local command="${1}"
+    local repo_path="${2}"
+    shift 2
+    local git_args=${@}
+
+    pushd "${repo_path}" >/dev/null 2>&1 || return ${EC_EXEC_ERROR}
+
+    git "$command" ${git_args}
+    local errno=$?
+    if ! errno ; then
+        log_error "git failed to execute command '${command}', arguments: ${git_args}, error: $errno"
+        return ${EC_EXEC_ERROR}
+    fi
+
+    popd >/dev/null 2>&1 || return ${EC_EXEC_ERROR}
+
+    return ${EC_SUCCESS}
+}
+zplugins_remember_fn zplugins _zplugins_remote_git
+
+#
+# @internal
+#
+# @description 
+#
+# Called by the plugin manager to unload and unset any global state.
+#
 _zplugins_remote_module_unload() {
     typeset +r SC_UP_TO_DATE
     unset SC_UP_TO_DATE

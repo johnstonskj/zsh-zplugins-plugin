@@ -20,8 +20,9 @@ bloat startup files with a list of definitions.
 ### zplugins_define_alias
 
 Define the alias (name and value) and add the alias name to the plugin's context
-to allow it's removal later. Generally this is called by the plugin's init
-function.
+to allow it's removal later.
+
+Generally this is called by the plugin's init function.
 
 #### Example
 
@@ -34,7 +35,7 @@ function.
 
 * **$1** (string): The plugin's name.
 * **$2** (string): The name of the alias.
-* **$3** (string): The value to expand into.
+* **...** (any): The value to expand into.
 
 #### See also
 
@@ -44,6 +45,9 @@ function.
 
 Remove all aliases remembered for the named plugin. Usually this is called by
 the plugin's unload function.
+
+Generally this is not called by a plugin, under most circumstances when a plugin
+is unloaded the manager will call this if any aliases are defined.
 
 #### Arguments
 

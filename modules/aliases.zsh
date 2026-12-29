@@ -21,8 +21,9 @@
 # @description
 #
 # Define the alias (name and value) and add the alias name to the plugin's context
-# to allow it's removal later. Generally this is called by the plugin's init
-# function.
+# to allow it's removal later.
+#
+# Generally this is called by the plugin's init function.
 #
 # @example 
 #    @zplugins_define_alias shdoc 'shdoc-all'\
@@ -30,7 +31,7 @@
 #
 # @arg $1 string The plugin's name.
 # @arg $2 string The name of the alias.
-# @arg $3 string The value to expand into.
+# @arg $@ any The value to expand into.
 #
 # @see @zplugins_unalias_all
 #
@@ -67,6 +68,9 @@ zplugins_remember_fn zplugins zplugins_define_alias
 #
 # Remove all aliases remembered for the named plugin. Usually this is called by
 # the plugin's unload function.
+#
+# Generally this is not called by a plugin, under most circumstances when a plugin
+# is unloaded the manager will call this if any aliases are defined.
 #
 # @arg $1 string The plugin's name.
 #
