@@ -9,7 +9,13 @@
 # * From the `zplugins` variable.
 #
 
-declare -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
+###################################################################################################
+# Global State
+
+typeset -a ZPLUGINS_BOOTSTRAP_PLUGINS=( xdg shlog paths )
+
+###################################################################################################
+# Public Functions
 
 #
 # @description
@@ -58,28 +64,6 @@ zplugins_load_all() {
     _zplugins_load_all_from zplugins
 }
 zplugins_remember_fn zplugins zplugins_load_all
-
-# @internal
-_zplugins_load_all_from() { 
-    local array_name="${1}"
-    _zplugins_log_info zplugins "loading all plugins from array '${array_name}'"
-
-    local plugin_name plugin_path
-    local -a plugin_list
-
-    for plugin_name in ${(P)array_name[@]}; do
-        plugin_path=$(_zplugins_find_load_path ${plugin_name})
-        if [[ $? -eq 0 ]]; then
-            plugin_list+=( "${plugin_name}=${plugin_path}" )
-        else
-            _zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
-        fi
-    done
-
-    _zplugins_load_all_inner "${plugin_list[*]}"
-    return $?
-}
-zplugins_remember_fn zplugins _zplugins_load_all_from
 
 #
 # @description
@@ -304,8 +288,29 @@ zplugins_loaded_plugin_names() {
 zplugins_remember_fn zplugins zplugins_loaded_plugin_names
 
 ###################################################################################################
-# Internal
-###################################################################################################
+# Private Functions
+
+# @internal
+_zplugins_load_all_from() { 
+    local array_name="${1}"
+    _zplugins_log_info zplugins "loading all plugins from array '${array_name}'"
+
+    local plugin_name plugin_path
+    local -a plugin_list
+
+    for plugin_name in ${(P)array_name[@]}; do
+        plugin_path=$(_zplugins_find_load_path ${plugin_name})
+        if [[ $? -eq 0 ]]; then
+            plugin_list+=( "${plugin_name}=${plugin_path}" )
+        else
+            _zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
+        fi
+    done
+
+    _zplugins_load_all_inner "${plugin_list[*]}"
+    return $?
+}
+zplugins_remember_fn zplugins _zplugins_load_all_from
 
 # @internal
 # @description

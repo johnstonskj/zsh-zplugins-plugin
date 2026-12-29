@@ -19,37 +19,8 @@
 #    #
 #
 
-# @internal
-_zplugins_field_style_name() {
-    local field_name="${1}"
-
-    printf '%s' "field_@_${field_name}"
-}
-zplugins_remember_fn zplugins _zplugins_field_style_name
-
-# @internal
-_zplugins_field_parser() {
-    local plugin_name="${1}"
-    local plugin_file_path="${2}"
-
-    local header_state=top
-    while IFS= read -r line || [ -n "$line" ]; do
-        if [[ ${header_state} == top && "${line}" =~ (-\*- mode: sh|^#!/) ]]; then
-            header_state=top
-        elif [[ ${header_state} == top && "${line}" =~ ^[[:space:]]*$ ]]; then
-            header_state=space
-        elif [[ ${header_state} =~ (top|space|within) && "${line}" =~ ^#[[:space:]]*@([[:alpha:]]+)[[:space:]]*:?[[:space:]]+([^[:space:]].*)$ ]]; then
-            header_state=within
-            _zplugins_plugin_ctx_set ${plugin_name} "$(_zplugins_field_style_name ${match[1]})" "${match[2]}"
-        elif [[ ${header_state} == within && "${line}" =~ ^[[:space:]]*$ ]]; then
-            break
-        fi
-    done < "${plugin_file_path}"
-
-    # shellcheck disable=SC2086
-    return ${EC_SUCCESS}
-}
-zplugins_remember_fn zplugins _zplugins_field_parser
+###################################################################################################
+# Public Functions
 
 #
 # @arg $1 string The plugin's name.
@@ -105,3 +76,38 @@ zplugins_plugin_license() {
     _zplugins_plugin_ctx_get "${1}" "$(_zplugins_field_style_name license)"
 }
 zplugins_remember_fn zplugins zplugins_plugin_license
+
+###################################################################################################
+# Private Functions
+
+# @internal
+_zplugins_field_style_name() {
+    local field_name="${1}"
+
+    printf '%s' "field_@_${field_name}"
+}
+zplugins_remember_fn zplugins _zplugins_field_style_name
+
+# @internal
+_zplugins_field_parser() {
+    local plugin_name="${1}"
+    local plugin_file_path="${2}"
+
+    local header_state=top
+    while IFS= read -r line || [ -n "$line" ]; do
+        if [[ ${header_state} == top && "${line}" =~ (-\*- mode: sh|^#!/) ]]; then
+            header_state=top
+        elif [[ ${header_state} == top && "${line}" =~ ^[[:space:]]*$ ]]; then
+            header_state=space
+        elif [[ ${header_state} =~ (top|space|within) && "${line}" =~ ^#[[:space:]]*@([[:alpha:]]+)[[:space:]]*:?[[:space:]]+([^[:space:]].*)$ ]]; then
+            header_state=within
+            _zplugins_plugin_ctx_set ${plugin_name} "$(_zplugins_field_style_name ${match[1]})" "${match[2]}"
+        elif [[ ${header_state} == within && "${line}" =~ ^[[:space:]]*$ ]]; then
+            break
+        fi
+    done < "${plugin_file_path}"
+
+    # shellcheck disable=SC2086
+    return ${EC_SUCCESS}
+}
+zplugins_remember_fn zplugins _zplugins_field_parser

@@ -5,9 +5,33 @@
 #
 # ### Variables
 #
-# * **ZPLUGINS_PROFILE**: A profile name that can be used to conditionally load modules, 
+# * **`ZPLUGINS_PROFILE`**: A profile name that can be used to conditionally load modules, 
 #     based on the active profile. Typically 'home', 'work', or 'default'.
 #
+
+###################################################################################################
+# Public Functions
+
+#
+# @description Add the eval expression to the plugin for evaluation at zshrc completion. This
+#   function is used when the plugin name is the same as the command to execute later.
+#
+# @arg $1 string The plugin's name, also taken to be the executable to call.
+# @arg $* string The arguments for the deferred command.
+#
+# @example
+#   zplugins_register_deferred_self starship init zsh
+#
+zplugins_register_deferred_self() {
+    builtin emulate -L zsh
+
+    local plugin_name="${1}"
+    shift
+
+    zplugins_register_deferred_eval ${plugin_name} ${plugin_name} ${@}
+    return $?
+}
+zplugins_remember_fn zplugins zplugins_register_deferred_self
 
 #
 # @description Add the eval expression to the plugin for evaluation at zshrc completion.
@@ -15,12 +39,17 @@
 # @arg $1 string The plugin's name.
 # @arg $2 string The expression to eval.
 #
+# @example
+#   zplugins_register_deferred_self intelli_shell intelli-shell --zsh
+#
 zplugins_register_deferred_eval() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
     shift
     local eval_expression="${*}"
+
+    _zplugins_log_info ${plugin_name} "storing deferred evaluation expression: '${eval_expression}'"
 
     _zplugins_plugin_ctx_set "${plugin_name}" deferred "${eval_expression}"
 
@@ -32,14 +61,11 @@ zplugins_remember_fn zplugins zplugins_register_deferred_eval
 # @description Remove the eval expression to the plugin for evaluation at zshrc completion.
 #
 # @arg $1 string The plugin's name.
-# @arg $2 string The expression to eval.
 #
 zplugins_unregister_deferred_eval() {
     builtin emulate -L zsh
 
     local plugin_name="${1}"
-    shift
-    local eval_expression="${*}"
     
    _zplugins_plugin_ctx_set "${plugin_name}" deferred ""
 
@@ -87,8 +113,15 @@ zplugins_deferred_eval_for_all_plugins() {
 for plugin in $(zplugins_loaded_plugin_names) ; do
     local eval_expr="\$(zplugins_deferred_eval_for_plugin \${plugin})"
     if [[ -n "\${eval_expr}" ]]; then
-        _zplugins_log_trace \${plugin} "running deferred evaluation expression '\${eval_expr}'"
-        eval "eval \"\${eval_expr}\""
+        _zplugins_log_info \${plugin} "running deferred evaluation expression '\${eval_expr}'"
+        local -a eval_cmd=(\${=eval_expr})
+        local output=\$(\${eval_cmd[@]})
+        local -i errno=\$?
+        if [[ \$errno -eq 0 ]]; then
+            eval "\${output}"
+        else
+            _zplugins_log_error \${plugin} "deferred evaluation failed; command: \${eval_expr}, errno: \$errno, output: ${output}"
+        fi
     fi
 done
 EOF
