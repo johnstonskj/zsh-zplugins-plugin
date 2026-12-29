@@ -1,15 +1,15 @@
 # shellcheck disable=SC2148 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
-declare -gi EC_ARG_ERROR
-declare -gi EC_NOT_LOADED_ERROR
-declare -gi EC_SUCCESS
+typeset -gi EC_ARG_ERROR
+typeset -gi EC_NOT_LOADED_ERROR
+typeset -gi EC_SUCCESS
 
 if ! command -v shdoc >/dev/null 2>&1; then
     echo "Error: no 'shdoc' command installed"
     return 1
 fi
 
-declare name="${1}"
+typeset name="${1}"
 if [[ -z "${name}" ]]; then
     # shellcheck disable=SC2086
     echo "Usage: $(basename ${0}) PLUGIN-NAME"
@@ -22,18 +22,18 @@ if ! zplugins_is_loaded "${name}"; then
 fi
 
 # shellcheck disable=SC2155,SC2086
-declare plugin_dir="$(zplugins_plugin_dir ${name})"
+typeset plugin_dir="$(zplugins_plugin_dir ${name})"
 # shellcheck disable=SC2155,SC2086
-declare plugin_file="${plugin_dir}/$(zplugins_plugin_file ${name})"
+typeset plugin_file="${plugin_dir}/$(zplugins_plugin_file ${name})"
 
 ###################################################################################################
 # Pre-process File
 ###################################################################################################
 
-declare header_state=top
-declare emitted_description=no
-declare pre
-declare content
+typeset header_state=top
+typeset emitted_description=no
+typeset pre
+typeset content
 while IFS= read -r line || [ -n "$line" ]; do
     pre="${pre}\n${line}"
     if [[ ${header_state} =~ top && "${line}" =~ (-\*- mode: sh|^#!/) ]]; then
@@ -84,7 +84,7 @@ else
     elif command -v cat >/dev/null 2>&1; then
         echo "${content}" | shdoc | cat --language md
     else
-        declare -s pager="${PAGER:-more}"
+        typeset -s pager="${PAGER:-more}"
         echo "${content}" | shdoc | ${pager}
     fi
 fi

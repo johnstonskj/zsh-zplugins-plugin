@@ -1,45 +1,45 @@
 # shellcheck disable=SC2148 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
 # shellcheck disable=SC2155
-declare -r cmd_name="$(basename "${0}")"
+typeset -r cmd_name="$(basename "${0}")"
 
 # shellcheck disable=SC2034,SC2155 # lint thinks 'name_string' is unused.
-declare name_string="$(zplugins_loaded_plugin_names)"
+typeset name_string="$(zplugins_loaded_plugin_names)"
 
 # shellcheck disable=SC2296 # lint doesn't understand '(z)'
-declare -a names=( "${(zo)name_string}" )
-declare -i name_max_len=${#${:-Name}}
+typeset -a names=( "${(zo)name_string}" )
+typeset -i name_max_len=${#${:-Name}}
 
-declare -i show_descriptions=1
-declare -a descriptions
-declare -i descr_max_len=${#${:-Description}}
+typeset -i show_descriptions=1
+typeset -a descriptions
+typeset -i descr_max_len=${#${:-Description}}
 
-declare -i show_versions=1
-declare -a versions
-declare -i version_max_len=${#${:-Version}}
+typeset -i show_versions=1
+typeset -a versions
+typeset -i version_max_len=${#${:-Version}}
 
-declare -i show_licenses=0
-declare -a licenses
-declare -i license_max_len=${#${:-Version}}
+typeset -i show_licenses=0
+typeset -a licenses
+typeset -i license_max_len=${#${:-Version}}
 
-declare -i show_files=0
-declare -a files
-declare -i file_max_len=${#${:-Version}}
+typeset -i show_files=0
+typeset -a files
+typeset -i file_max_len=${#${:-Version}}
 
 # TODO? dir: $(zplugins_plugin_dir ${name})
 
-declare -i show_repositories=0
-declare -a repositories
-declare -i repository_max_len=${#${:-Version}}
+typeset -i show_repositories=0
+typeset -a repositories
+typeset -i repository_max_len=${#${:-Version}}
 
-declare -i show_homepages=0
-declare -a homepages
-declare -i homepage_max_len=${#${:-Version}}
+typeset -i show_homepages=0
+typeset -a homepages
+typeset -i homepage_max_len=${#${:-Version}}
 
-declare -i help_displayed=0
+typeset -i help_displayed=0
 
-declare -gi EC_ARG_ERROR
-declare -gi EC_SUCCESS
+typeset -gi EC_ARG_ERROR
+typeset -gi EC_SUCCESS
 
 function handle_command_line_flags() {
     while (( $# > 0 )); do
@@ -105,7 +105,7 @@ EOF
 function populate_arrays() {
     # shellcheck disable=SC2051
     for i in {1..${#names[@]}}; do
-        declare -i current_len=${#names[i]}
+        local -i current_len=${#names[i]}
         if (( current_len > name_max_len )); then
             name_max_len=$current_len
         fi
@@ -160,7 +160,7 @@ function populate_arrays() {
     done
 }
 
-declare content
+typeset content
 
 ###################################################################################################
 # Format arrays as a table
@@ -168,7 +168,7 @@ declare content
 function arrays_to_content_string() {
     content="# Loaded Plugins\n"
 
-    declare line
+    local line
 
     printf -v line "| %-${name_max_len}s" "**Name**"
     content="${content}\n${line}"
@@ -269,6 +269,8 @@ function arrays_to_content_string() {
 # Display, formatted if possible
 ###################################################################################################
 function write_content() {
+    local -s pager
+
     if [[ "${ZPS_NO_FORMAT}" == "1" ]]; then
         echo "${content}"
     else
@@ -277,7 +279,7 @@ function write_content() {
         elif command -v bat >/dev/null 2>&1; then
             echo "${content}" | bat --language md
         else
-            declare -s pager="${PAGER:-more}"
+            pager="${PAGER:-more}"
             echo "${content}" | ${pager}
         fi
     fi

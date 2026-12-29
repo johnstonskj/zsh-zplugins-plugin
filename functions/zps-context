@@ -1,10 +1,10 @@
 # shellcheck shell=bash disable=SC2296 # -*- mode: sh; eval: (sh-set-shell "zsh") -*-
 
-declare -gi EC_ARG_ERROR
-declare -gi EC_NOT_LOADED_ERROR
-declare -gi EC_SUCCESS
+typeset -gi EC_ARG_ERROR
+typeset -gi EC_NOT_LOADED_ERROR
+typeset -gi EC_SUCCESS
 
-declare name="${1}"
+typeset name="${1}"
 if [[ -z "${name}" ]]; then
     # shellcheck disable=SC2086
     echo "Usage: $(basename ${0}) PLUGIN-NAME"
@@ -20,13 +20,13 @@ fi
 # Parse Zstyle
 ###################################################################################################
 
-declare -a aliases
-declare -a dependencies
-declare -A envvars
-declare -A fields
-declare -a functions
-declare plugin_dir
-declare plugin_file
+typeset -a aliases
+typeset -a dependencies
+typeset -A envvars
+typeset -A fields
+typeset -a functions
+typeset plugin_dir
+typeset plugin_file
 
 while IFS= read -r line || [ -n "$line" ]; do
     if [[ "${line}" =~ old-([^[:space:]]+)([[:space:]]+([^[:space:]].*))? ]]; then
@@ -35,15 +35,15 @@ while IFS= read -r line || [ -n "$line" ]; do
     elif [[ "$line" =~ field_@_([^[:space:]]+)([[:space:]]+([^[:space:]].*))? ]]; then
         fields[${match[1]}]="${(Q)match[3]}"
     elif [[ "${line}" =~ ^aliases([[:space:]]+(.+)) ]]; then
-        declare value=${(Q)match[2]}
+        typeset value=${(Q)match[2]}
         aliases=( "${(z)value}" )
     elif [[ "${line}" =~ ^dependencies([[:space:]]+(.+)) ]]; then
         # shellcheck disable=SC2034
-        declare value=${(Q)match[2]}
+        typeset value=${(Q)match[2]}
         dependencies=( "${(z)value}" )
     elif [[ "${line}" =~ ^functions([[:space:]]+(.+)) ]]; then
         # shellcheck disable=SC2034
-        declare value=${(Q)match[2]}
+        typeset value=${(Q)match[2]}
         functions=( "${(z)value}" )
     elif [[ "$line" =~ plugin-dir([[:space:]]+(.+)) ]]; then
         plugin_dir="${(Q)match[2]}"
@@ -56,7 +56,7 @@ done < <(zstyle -L :zplugins:plugins:"${name}" | cut -d' ' -f3-)
 # Format Markdown Output
 ###################################################################################################
 
-declare content
+typeset content
 
 content="# Zsh Plugin ${name}\n\n"
 
@@ -79,7 +79,7 @@ if [[ ${#dependencies} -gt 0 ]]; then
 
     for dep in "${dependencies[@]}"; do
         # shellcheck disable=SC2155,2086
-        declare dep_brief="$(zplugins_short_description ${dep})"
+        typeset dep_brief="$(zplugins_short_description ${dep})"
         content="${content}* \`${dep}\`: ${dep_brief}\n"
     done
     content="${content}\n"
@@ -141,7 +141,7 @@ else
     elif command -v cat >/dev/null 2>&1; then
         echo "${content}" | cat --language md
     else
-        declare -s pager="${PAGER:-more}"
+        typeset -s pager="${PAGER:-more}"
         echo "${content}" | ${pager}
     fi
 fi
