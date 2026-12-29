@@ -10,6 +10,9 @@
 # with the key `dependencies`.
 #
 
+###################################################################################################
+# Public Functions
+
 #
 # Called by a plugin during loading, prior to initialization, to declare dependencies.
 #

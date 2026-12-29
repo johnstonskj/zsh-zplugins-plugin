@@ -26,14 +26,27 @@
 #
 # This module defines the following variables:
 #
-# * **ZPLUGINS_PROFILE**: The profile name that can be used to conditionally
+# * **`ZPLUGINS_PROFILE`**: The profile name that can be used to conditionally
 #   load modules, based on the active profile. Typically 'home', 'work', or
 #   'default'.
 #
 
+###################################################################################################
+# Global State
+
+typeset -gi EC_SUCCESS
+
 typeset -g ZPLUGINS_PROFILE
 
-# @internal
+###################################################################################################
+# Private Functions
+
+# 
+# @description Determine the current profile name from the known environment variable
+#   and file locations.
+#
+# @noargs
+#
 _zplugins_profile_discovery() {
     if [[ -z "${ZPLUGINS_PROFILE}" ]]; then
         for profile_file in "${ZPLUGINS_PLUGIN_HOME}/profile" "$(xdg_config_for zplugins)/profile" "${HOME}/zplugins-profile"; do
@@ -47,11 +60,14 @@ _zplugins_profile_discovery() {
     if [[ -z "${ZPLUGINS_PROFILE}" ]]; then
         ZPLUGINS_PROFILE=default
     fi
-    return 0
+    return ${EC_SUCCESS}
 }
 zplugins_remember_fn zplugins _zplugins_profile_discovery
 
 #
+###################################################################################################
+# Public Functions
+
 # @description
 #
 # This return the currently active profile name.

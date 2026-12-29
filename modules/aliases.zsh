@@ -14,6 +14,9 @@
 # bloat startup files with a list of definitions.
 #
 
+###################################################################################################
+# Public Functions
+
 #
 # @description
 #

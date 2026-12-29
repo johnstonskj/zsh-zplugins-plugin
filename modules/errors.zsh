@@ -5,18 +5,18 @@
 # 
 # @description
 # 
-# |   | Constant                        | Description                           | Predicate                     |
-# |---|---------------------------------|---------------------------------------|-------------------------------|
-# | 0 | `EC_SUCCESS`                    | All good.                             | `is_success`                  |
-# | 1 | `EC_ERROR`                      | An unspecified error occurred.        | `is_error`                    |
-# | 2 | `EC_ARG_ERROR`                  | Incorrect arguments provided.         | `is_argument_error`           |
-# | 3 | `EC_EXEC_ERROR`                 | Execution of sub-process failed.      | `is_execution_error`          |
-# | 4 | `EC_EXISTS_ERROR`               | File system entity already exists.    | `is_already_exists_error`     |
-# | 5 | `EC_NOT_FOUND_ERROR`            | File system entity not found.         | `is_not_found_error`          |
-# | 6 | `EC_NOT_INSTALLED_ERROR`        | Command/tool not installed.           | `is_not_installed_error`      |
-# | 7 | `EC_ALREADY_INSTALLED_ERROR`    | Command/tool already installed.       | `is_already_installed_error`  |
-# | 8 | `EC_NOT_LOADED_ERROR`           | Plugin not loaded.                    | `is_not_loaded_error`         |
-# | 9 | `EC_ALREADY_LOADED_ERROR`       | Plugin already loaded.                | `is_already_loaded_error`     |
+# |   | Constant                        | Description                           | Predicate                             |
+# |---|---------------------------------|---------------------------------------|---------------------------------------|
+# | 0 | `EC_SUCCESS`                    | All good.                             | `is_success`                          |
+# | 1 | `EC_ERROR`                      | An unspecified error occurred.        | `is_error`                            |
+# | 2 | `EC_ARG_ERROR`                  | Incorrect arguments provided.         | `is_argument_error`                   |
+# | 3 | `EC_EXEC_ERROR`                 | Execution of sub-process failed.      | `is_execution_error`                  |
+# | 4 | `EC_EXISTS_ERROR`               | File system entity already exists.    | `is_already_exists_error`             |
+# | 5 | `EC_NOT_FOUND_ERROR`            | File system entity not found.         | `is_not_found_error`                  |
+# | 6 | `EC_NOT_INSTALLED_ERROR`        | Command/tool not installed.           | `is_command_not_installed_error`      |
+# | 7 | `EC_ALREADY_INSTALLED_ERROR`    | Command/tool already installed.       | `is_command_already_installed_error`  |
+# | 8 | `EC_NOT_LOADED_ERROR`           | Plugin not loaded.                    | `is_plugin_not_loaded_error`          |
+# | 9 | `EC_ALREADY_LOADED_ERROR`       | Plugin already loaded.                | `is_plugin_already_loaded_error`      |
 #
 # @example
 #    typeset -gi EC_SUCCESS
@@ -31,6 +31,9 @@
 #    }
 # 
 
+###################################################################################################
+# Public Constants
+
 typeset -gir EC_SUCCESS=0
 typeset -gir EC_ERROR=1
 typeset -gir EC_ARG_ERROR=2
@@ -41,6 +44,9 @@ typeset -gir EC_NOT_INSTALLED_ERROR=6
 typeset -gir EC_ALREADY_INSTALLED_ERROR=7
 typeset -gir EC_NOT_LOADED_ERROR=8
 typeset -gir EC_ALREADY_LOADED_ERROR=9
+
+###################################################################################################
+# Public Functions
 
 #
 # @description Test whether it's argument equals `EC_SUCCESS`.

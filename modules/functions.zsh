@@ -4,6 +4,9 @@
 # @brief Track plugin-defined functions.
 #
 
+###################################################################################################
+# Public Functions
+
 #
 # @description Add the function to the list tracked for the named plugin to allow
 #   it's removal later.

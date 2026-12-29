@@ -10,6 +10,9 @@
 # value in the plugin context to be restored on unload.
 #
 
+###################################################################################################
+# Public Functions
+
 #
 # @description Normalize the value of the `$0` variable as described in
 # [zero-handling](https://wiki.zshell.dev/community/zsh_plugin_standard#zero-handling).

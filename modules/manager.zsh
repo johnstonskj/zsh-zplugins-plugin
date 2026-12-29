@@ -12,11 +12,17 @@
 # This module does define the following variable that may be set by the user
 # before initialization to determine the required behavior.
 #
-# * **ZPLUGINS_USE_AS_MANAGER**: If set to `yes`, `true`, or `1` the plugin
+# * **`ZPLUGINS_USE_AS_MANAGER`**: If set to `yes`, `true`, or `1` the plugin
 #     will act as a limited plugin manager.
 #
 
+###################################################################################################
+# Global State
+
 typeset -g ZPLUGINS_USE_AS_MANAGER=${ZPLUGINS_USE_AS_MANAGER:-no}
+
+###################################################################################################
+# Private Functions
 
 # @internal
 _zplugins_manager_actual_init() {
