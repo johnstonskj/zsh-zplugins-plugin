@@ -103,11 +103,11 @@
 # * [manager](./manager.md)
 # * [paths](./paths.md)
 # * [profile](./profile.md)
+# * [remotes](./remotes.md)
 #
 
 ###################################################################################################
-# @section setup
-# @description Standard path and variable setup.
+# Global State
 #
 
 #--------------------------------------------------------------------------------------------------
@@ -121,11 +121,11 @@ ZPLUGINS[_MODULE_PATH]="${ZPLUGINS[_PATH]:h}/modules"
 ZPLUGINS[_LOADED]=" "
 
 #--------------------------------------------------------------------------------------------------
-typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/plugins}
+typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}/.local/share}/zsh/plugins}
 
 #--------------------------------------------------------------------------------------------------
 # A list of all the available modules. Note this array is order dependent.
-declare -a zplugins_all_modules=(
+typeset -a zplugins_all_modules=(
     errors
     booleans
     functions
@@ -139,6 +139,7 @@ declare -a zplugins_all_modules=(
     manager
     paths
     profile
+    remotes
 )
 
 #--------------------------------------------------------------------------------------------------
@@ -160,6 +161,9 @@ else
     typeset -ga zplugins
 fi
 
+###################################################################################################
+# Private Functions
+
 _zplugins_manager_load_modules() {
     builtin emulate -L zsh
 
@@ -178,18 +182,16 @@ _zplugins_manager_load_modules() {
         fi
     done
 
-    return EC_SUCCESS
+    return ${EC_SUCCESS}
 }
 
-############################################################################
-# @section lifecycle
-# @description Plugin manager lifecycle functions.
-#
+###################################################################################################
+# Plugin lifecycle
 
 zplugins_manager_init() {
     builtin emulate -L zsh
 
-    return EC_SUCCESS
+    return ${EC_SUCCESS}
 }
 
 zplugins_manager_unload() {
@@ -198,11 +200,15 @@ zplugins_manager_unload() {
     _zplugins_log_trace zplugins "remove the plugin's global state variable"
     unset ZPLUGINS
 
+    if (( $+functions[_zplugins_remotes_module_unload] )); then
+        _zplugins_remotes_module_unload
+    fi
+
     if (( $+functions[_zplugins_error_module_unload] )); then
         _zplugins_error_module_unload
     fi
 
-    return EC_SUCCESS
+    return ${EC_SUCCESS}
 }
 
 _zplugins_manager_load_modules
