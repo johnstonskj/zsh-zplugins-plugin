@@ -4,8 +4,7 @@ Plugin remote repository definition/management.
 
 ## Overview
 
-These are all **internal** functions used across the zplugin plugin, it should **not** be used
-by any other plugin.
+TBD
 
 ## Index
 
@@ -15,7 +14,7 @@ by any other plugin.
 
 ## Plugin-Public Functions
 
-These are all **internal** functions used across the zplugin plugin, it should **not** be used
+These are all **internal** functions used across the zplugin plugin, they should **not** be used
 by any other plugin.
 
 ### _zplugins_remote_clone

@@ -53,5 +53,11 @@ by any other plugin.
 
 Determine the current profile name from the known environment variable and file locations.
 
+This implements the fallback logic outlined in the module description above.
+
 _Function has no arguments._
+
+#### Variables set
+
+* ZPLUGINS_PROFILE
 

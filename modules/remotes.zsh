@@ -5,6 +5,8 @@
 #
 # @description
 #
+# TBD
+#
 
 ###################################################################################################
 # Global State
@@ -25,7 +27,7 @@ typeset -gir SC_ERROR=3
 #
 # @description
 #
-# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# These are all **internal** functions used across the zplugin plugin, they should **not** be used
 # by any other plugin.
 #
 

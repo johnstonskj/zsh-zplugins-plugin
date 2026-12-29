@@ -68,7 +68,11 @@ zplugins_remember_fn zplugins zplugins_active_profile
 #
 # Determine the current profile name from the known environment variable and file locations.
 #
+# This implements the fallback logic outlined in the module description above.
+#
 # @noargs
+#
+# @set ZPLUGINS_PROFILE
 #
 _zplugins_profile_discovery() {
     if [[ -z "${ZPLUGINS_PROFILE}" ]]; then

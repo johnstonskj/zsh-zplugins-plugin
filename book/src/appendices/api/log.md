@@ -26,7 +26,7 @@ should be available immediately for plugins to utilize.
 
 ## Plugin-Public Functions
 
-These are all **internal** functions used across the zplugin plugin, it should **not** be used
+These are all **internal** functions used across the zplugin plugin, they should **not** be used
 by any other plugin.
 
 ### _zplugins_log_error
@@ -81,21 +81,39 @@ provided message.
 
 ### _zplugins_logfmt_array
 
-Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
-provided message.
+Format an array in a manner that it can easily be included in a log message.
+
+#### Example
+
+```bash
+local -a arr=(hello my friend)
+_zplugins_logfmt_array arr      # => ( hello my friend )
+```
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **$1** (string): The name of an array variable.
+
+#### Output on stdout
+
+* A *pretty-printed* version of the array.
 
 ### _zplugins_logfmt_assoc_array
 
-Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
-provided message.
+Format an associative array in a manner that it can easily be included in a log message.
+
+#### Example
+
+```bash
+local -A arr=(hello 1 my 2 friend 3)
+_zplugins_logfmt_assoc_array arr      # => { friend: '3', hello: '1', my: '2' }
+```
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **$1** (string): The name of an associative array variable.
+
+#### Output on stdout
+
+* A *pretty-printed* version of the array.
 

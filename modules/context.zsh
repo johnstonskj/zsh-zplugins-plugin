@@ -63,9 +63,7 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 # @stdout The context path for the named plugin.
 #
 # @example
-#   echo $(zplugins_plugin_context hello)
-#
-# This example will output ":zplugins:plugins:hello"
+#   echo $(zplugins_plugin_context hello)    # => :zplugins:plugins:hello
 #
 zplugins_plugin_context() {
     builtin emulate -L zsh
@@ -99,7 +97,7 @@ zplugins_remember_fn zplugins zplugins_plugin_context_data
 #
 # @description
 #
-# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# These are all **internal** functions used across the zplugin plugin, they should **not** be used
 # by any other plugin.
 #
 
@@ -107,9 +105,6 @@ zplugins_remember_fn zplugins zplugins_plugin_context_data
 # @description
 #
 # Get a non-plugin scoped context value.
-#
-# Note: This is an **internal** function used across the zplugin manager, it should not be used
-# by any other plugin.
 # 
 # @arg $1 string The name of the context field.
 #
@@ -125,9 +120,6 @@ zplugins_remember_fn zplugins _zplugins_ctx_get
 # @description
 #
 # Set a non-plugin scoped context value.
-#
-# Note: This is an **internal** function used across the zplugin manager, it should not be used
-# by any other plugin.
 # 
 # @arg $1 string The name of the context field.
 # @arg $2 any The value to set.
@@ -144,9 +136,6 @@ zplugins_remember_fn zplugins _zplugins_ctx_set
 # @description
 #
 # Get a plugin scoped context value.
-#
-# Note: This is an **internal** function used across the zplugin manager, it should not be used
-# by any other plugin.
 # 
 # @arg $1 string The name of the plugin.
 # @arg $2 string The name of the context field.
@@ -166,9 +155,6 @@ zplugins_remember_fn zplugins _zplugins_plugin_ctx_get
 # @description
 #
 # Set a plugin scoped context value.
-#
-# Note: This is an **internal** function used across the zplugin manager, it should not be used
-# by any other plugin.
 # 
 # @arg $1 string The name of the plugin.
 # @arg $2 string The name of the context field.

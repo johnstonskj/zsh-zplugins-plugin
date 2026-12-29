@@ -67,15 +67,12 @@ Return all context data stored for a specific plugin.
 
 ## Plugin-Public Functions
 
-These are all **internal** functions used across the zplugin plugin, it should **not** be used
+These are all **internal** functions used across the zplugin plugin, they should **not** be used
 by any other plugin.
 
 ### _zplugins_ctx_get
 
 Get a non-plugin scoped context value.
-
-Note: This is an **internal** function used across the zplugin manager, it should not be used
-by any other plugin.
 
 #### Arguments
 
@@ -84,9 +81,6 @@ by any other plugin.
 ### _zplugins_ctx_set
 
 Set a non-plugin scoped context value.
-
-Note: This is an **internal** function used across the zplugin manager, it should not be used
-by any other plugin.
 
 #### Arguments
 
@@ -97,9 +91,6 @@ by any other plugin.
 
 Get a plugin scoped context value.
 
-Note: This is an **internal** function used across the zplugin manager, it should not be used
-by any other plugin.
-
 #### Arguments
 
 * **$1** (string): The name of the plugin.
@@ -108,9 +99,6 @@ by any other plugin.
 ### _zplugins_plugin_ctx_set
 
 Set a plugin scoped context value.
-
-Note: This is an **internal** function used across the zplugin manager, it should not be used
-by any other plugin.
 
 #### Arguments
 

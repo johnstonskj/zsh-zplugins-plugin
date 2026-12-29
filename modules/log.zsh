@@ -37,7 +37,7 @@ typeset -g ZPLUGINS_LOG_FILE=${ZPLUGINS_LOG_FILE:-}
 #
 # @description
 #
-# These are all **internal** functions used across the zplugin plugin, it should **not** be used
+# These are all **internal** functions used across the zplugin plugin, they should **not** be used
 # by any other plugin.
 #
 
@@ -124,11 +124,15 @@ _zplugins_log_trace() {
 #
 # @description
 #
-# Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
-# provided message.
+# Format an array in a manner that it can easily be included in a log message.
 #
-# @arg $1 string The source plugin's name
-# @arg $@ any The content of the log message
+# @arg $1 string The name of an array variable.
+# 
+# @stdout A *pretty-printed* version of the array.
+#
+# @example
+#   local -a arr=(hello my friend)
+#   _zplugins_logfmt_array arr      # => ( hello my friend )
 #
 _zplugins_logfmt_array() {
     local name=$1
@@ -139,11 +143,15 @@ _zplugins_logfmt_array() {
 #
 # @description
 #
-# Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
-# provided message.
+# Format an associative array in a manner that it can easily be included in a log message.
 #
-# @arg $1 string The source plugin's name
-# @arg $@ any The content of the log message
+# @arg $1 string The name of an associative array variable.
+# 
+# @stdout A *pretty-printed* version of the array.
+#
+# @example
+#   local -A arr=(hello 1 my 2 friend 3)
+#   _zplugins_logfmt_assoc_array arr      # => { friend: '3', hello: '1', my: '2' }
 #
 _zplugins_logfmt_assoc_array() {
     local name=$1
