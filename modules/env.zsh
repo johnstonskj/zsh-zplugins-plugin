@@ -26,8 +26,6 @@
 #    0="$(@zplugins_normalize_zero "${0}")"
 #
 zplugins_normalize_zero() {
-    builtin emulate -L zsh
-
     local zero="${1}"
 
     zero="${ZERO:-${${zero:#${ZSH_ARGZERO}}:-${(%):-%N}}}"
@@ -48,8 +46,6 @@ zplugins_remember_fn zplugins zplugins_normalize_zero
 # @see @zplugins_envvar_restore
 #
 zplugins_envvar_save() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local env_var="${2}"
 
@@ -70,8 +66,6 @@ zplugins_remember_fn zplugins zplugins_envvar_save
 # @see @zplugins_envvar_save
 #
 zplugins_envvar_restore() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local env_var="${2}"
 

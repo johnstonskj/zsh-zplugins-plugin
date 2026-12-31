@@ -36,8 +36,6 @@
 # @see @zplugins_unalias_all
 #
 zplugins_define_alias() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local alias_flag alias_name alias_value alias_list
     if [[ "${2}" =~ -[gs] ]]; then
@@ -77,8 +75,6 @@ zplugins_remember_fn zplugins zplugins_define_alias
 # @see @zplugins_define_alias
 #
 zplugins_unalias_all() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local alias_list alias_name
     builtin zstyle -a $(zplugins_plugin_context ${plugin_name}) aliases alias_list

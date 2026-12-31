@@ -20,8 +20,6 @@
 # @see zplugins_plugin_file
 #
 zplugins_plugin_dir() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
 
     printf '%s' "$(_zplugins_plugin_ctx_get "${plugin_name}" plugin-dir)"
@@ -37,8 +35,6 @@ zplugins_remember_fn zplugins zplugins_plugin_dir
 # @stdout The plugin's main file name.
 #
 zplugins_plugin_file() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
 
     printf '%s' "$(_zplugins_plugin_ctx_get "${plugin_name}" plugin-file)"
@@ -98,8 +94,6 @@ zplugins_remember_fn zplugins zplugins_unregister_bin_dir
 # @stdout The plugin's `bin` sub-directory path.
 #
 zplugins_plugin_bin_dir() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local create_if_not_exists="${2:-no}"
 
@@ -182,8 +176,6 @@ zplugins_remember_fn zplugins zplugins_unregister_function_dir
 # @stdout The plugin's `functions` sub-directory path.
 #
 zplugins_plugin_functions_dir() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local create_if_not_exists="${2:-no}"
 

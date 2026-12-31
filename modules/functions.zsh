@@ -16,8 +16,6 @@
 # @arg $2 string The name of the function to remember.
 #
 zplugins_remember_fn() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local fn_name="${2}"
     local fn_list
@@ -48,8 +46,6 @@ zplugins_remember_fn zplugins zplugins_remember_fn
 # @arg $1 string The plugin's name.
 #
 zplugins_unfunction_all() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local fn_list fn_name
     builtin zstyle -a ${ZPLUGINS[_PLUGINS_CTX]}:${plugin_name} functions fn_list

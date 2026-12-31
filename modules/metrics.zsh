@@ -28,7 +28,7 @@
 # Global Constants
 #
 
-typeset -g  ZPLUGINS_NO_METRICS=${ZPLUGINS_NOMETRICS:-0}
+typeset -g  ZPLUGINS_NO_METRICS=${ZPLUGINS_NO_METRICS:-0}
 typeset -gA ZPLUGINS_METRICS=()
 
 ###################################################################################################
@@ -50,7 +50,7 @@ typeset -gA ZPLUGINS_METRICS=()
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_set_numeric() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="numeric:/${1}/${2}"
         local -i value="${3}"
 
@@ -68,7 +68,7 @@ function zplugins_metrics_set_numeric() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_add_numeric() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="numeric:/${1}/${2}"
         local -i value="${3}"
 
@@ -90,7 +90,7 @@ function zplugins_metrics_add_numeric() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_sub_numeric() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="numeric:/${1}/${2}"
         local -i value="${3}"
 
@@ -111,7 +111,7 @@ function zplugins_metrics_sub_numeric() {
 # @stdout The value current metric value
 #
 function zplugins_metrics_numeric_value() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="numeric:/${1}/${2}"
 
         if [[ -v ZPLUGINS_METRICS[${path_name}] ]]; then
@@ -142,7 +142,7 @@ function zplugins_metrics_numeric_value() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_start_timer() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="timer:/${1}/${2}"
 
         ZPLUGINS_METRICS[${path_name}]=${EPOCHREALTIME}
@@ -158,7 +158,7 @@ function zplugins_metrics_start_timer() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_stop_timer() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="timer:/${1}/${2}"
         local ts_now=${EPOCHREALTIME}
 
@@ -177,7 +177,7 @@ function zplugins_metrics_stop_timer() {
 # @stdout The value current timer value
 #
 function zplugins_metrics_timer_value() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="timer:/${1}/${2}"
 
         if [[ -v ZPLUGINS_METRICS[${path_name}] ]]; then
@@ -209,7 +209,7 @@ function zplugins_metrics_timer_value() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_set_counter() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="counter:/${1}/${2}"
         local -i value="${3:-1}"
 
@@ -227,7 +227,7 @@ function zplugins_metrics_set_counter() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_inc_counter() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="counter:/${1}/${2}"
         local -i value="${3:-1}"
 
@@ -249,7 +249,7 @@ function zplugins_metrics_inc_counter() {
 # @set ZPLUGINS_METRICS
 #
 function zplugins_metrics_dec_counter() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="counter:/${1}/${2}"
         local -i value="${3:-1}"
 
@@ -271,7 +271,7 @@ function zplugins_metrics_dec_counter() {
 #
 # @set ZPLUGINS_METRICS
 function zplugins_metrics_counter_value() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         local path_name="counter:/${1}/${2}"
 
         if [[ -v ZPLUGINS_METRICS[${path_name}] ]]; then
@@ -299,7 +299,7 @@ function zplugins_metrics_counter_value() {
 # @noargs
 #
 function zplugins_metrics_scopes() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf ''
     else
         local -a scope_array=()
@@ -322,7 +322,7 @@ function zplugins_metrics_scopes() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_names() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf '()'
     else
         local for_scope="${1}"
@@ -348,7 +348,7 @@ function zplugins_metrics_scope_names() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_count() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf '0'
     else
         local for_scope="${1}"
@@ -371,7 +371,7 @@ function zplugins_metrics_scope_count() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_sum() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf '0'
     else
         local for_scope="${1}"
@@ -394,7 +394,7 @@ function zplugins_metrics_scope_sum() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_min() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf ''
     else
         local for_scope="${1}"
@@ -422,7 +422,7 @@ function zplugins_metrics_scope_min() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_max() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf ''
     else
         local for_scope="${1}"
@@ -450,7 +450,7 @@ function zplugins_metrics_scope_max() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_average() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf ''
     else
         local for_scope="${1}"
@@ -479,7 +479,7 @@ function zplugins_metrics_scope_average() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_scope_median() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 || ${#ZPLUGINS_METRICS} -eq 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 && ${#ZPLUGINS_METRICS} -eq 0 ]]; then
         printf ''
     else
         local for_scope="${1}"
@@ -522,7 +522,7 @@ function zplugins_metrics_scope_median() {
 # @arg $1 string The metric scope
 #
 function zplugins_metrics_startup_metrics() {
-    if [[ ${ZPLUGINS_NO_METRICS} -ne 0 ]]; then
+    if [[ ${ZPLUGINS_NO_METRICS} -eq 0 ]]; then
         printf '| %-12s | %-25s | %14s |\n' "Scope" "Timer" "Duration ms"
         printf '| ------------ | ------------------------- | -------------- |\n'
         for scope in modules plugins plugin-eval; do

@@ -25,8 +25,6 @@
 #   zplugins_register_deferred_self starship init zsh
 #
 zplugins_register_deferred_self() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     shift
 
@@ -47,8 +45,6 @@ zplugins_remember_fn zplugins zplugins_register_deferred_self
 #   zplugins_register_deferred_self intelli_shell intelli-shell --zsh
 #
 zplugins_register_deferred_eval() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     shift
     local eval_expression="${*}"
@@ -69,8 +65,6 @@ zplugins_remember_fn zplugins zplugins_register_deferred_eval
 # @arg $1 string The plugin's name.
 #
 zplugins_unregister_deferred_eval() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     
    _zplugins_plugin_ctx_set "${plugin_name}" deferred ""
@@ -87,8 +81,6 @@ zplugins_remember_fn zplugins zplugins_unregister_deferred_eval
 # @arg $1 string The plugin's name.
 #
 zplugins_plugin_has_deferred_eval() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
 
     [ -n "${eval_expression}" ]
@@ -104,8 +96,6 @@ zplugins_remember_fn zplugins zplugins_plugin_has_deferred_eval
 # @stdout An eval-able expression.
 #
 zplugins_deferred_eval_for_plugin() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local eval_expression=$(_zplugins_plugin_ctx_get ${plugin_name} deferred)
 

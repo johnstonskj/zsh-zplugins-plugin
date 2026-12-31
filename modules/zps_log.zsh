@@ -37,6 +37,9 @@ typeset -g ZPLUGINS
 # Log a message, at level `LOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
 # provided message.
 #
+# @example
+#    _zplugins_log_error myplugin "Oops, didn't expect the Spanish Inquisition"
+#
 # @arg $1 string The source plugin's name
 # @arg $@ any The content of the log message
 #
@@ -50,6 +53,9 @@ _zplugins_log_error() {
 #
 # Log a message, at level `LOG_LEVEL_WARNING`, on behalf of the plugin named `${1}`, with the
 # provided message.
+#
+# @example
+#    _zplugins_log_warning myplugin "Are you expecting the Spanish Inquisition"
 #
 # @arg $1 string The source plugin's name
 # @arg $@ any The content of the log message
@@ -65,6 +71,9 @@ _zplugins_log_warning() {
 # Log a message, at level `LOG_LEVEL_INFO`, on behalf of the plugin named `${1}`, with the
 # provided message.
 #
+# @example
+#    _zplugins_log_info myplugin "It is an EX parrot"
+#
 # @arg $1 string The source plugin's name
 # @arg $@ any The content of the log message
 #
@@ -79,6 +88,9 @@ _zplugins_log_info() {
 # Log a message, at level `LOG_LEVEL_DEBUG`, on behalf of the plugin named `${1}`, with the
 # provided message.
 #
+# @example
+#    _zplugins_log_debug myplugin "Are you here for the full hour argument"
+#
 # @arg $1 string The source plugin's name
 # @arg $@ any The content of the log message
 #
@@ -92,6 +104,8 @@ _zplugins_log_debug() {
 #
 # Log a message, at level `LOG_LEVEL_TRACE`, on behalf of the plugin named `${1}`, with the
 # provided message.
+# @example
+#    _zplugins_log_trace myplugin "The weight of a fully laden swallow is [redacted]"
 #
 # @arg $1 string The source plugin's name
 # @arg $@ any The content of the log message

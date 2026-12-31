@@ -83,11 +83,12 @@ typeset -gA LOG_CONFIG
 #
 # Log the provided message as an event with the level `LOG_LEVEL_CRITICAL`.
 #
+# @example
+#    log_critical "Not dead yet!"
+#
 # @arg $@ any The message to display.
 #
 function log_critical() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_CRITICAL} "$@"
 }
 
@@ -96,11 +97,12 @@ function log_critical() {
 #
 # Log the provided message as an event with the level `LOG_LEVEL_ERROR`.
 #
+# @example
+#    log_error "It's just a flesh wound!"
+#
 # @arg $@ any The message to display.
 #
 function log_error() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_ERROR} "$@"
 }
 
@@ -109,11 +111,12 @@ function log_error() {
 #
 # Log the provided message as an event with the level `LOG_LEVEL_WARNING`.
 #
+# @example
+#    log_warning "Manuel? Manuel!"
+#
 # @arg $@ any The message to display.
 #
 function log_warning() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_WARNING} "$@"
 }
 
@@ -122,11 +125,12 @@ function log_warning() {
 #
 # Log the provided message as an event with the level `v`.
 #
+# @example
+#    log_info "The people's front of Judea?"
+#
 # @arg $@ any The message to display.
 #
 function log_info() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_INFO} "$@"
 }
 
@@ -135,11 +139,12 @@ function log_info() {
 #
 # Log the provided message as an event with the level `LOG_LEVEL_DEBUG`.
 #
+# @example
+#    log_debug "Mind if we call you Bruce?"
+#
 # @arg $@ any The message to display.
 #
 function log_debug() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_DEBUG} "$@"
 }
 
@@ -148,11 +153,12 @@ function log_debug() {
 #
 # Log the provided message as an event with the level `LOG_LEVEL_TRACE`.
 #
+# @example
+#    log_trace "And now for something completely different"
+#
 # @arg $@ any The message to display.
 #
 function log_trace() {
-    emulate -L zsh
-
     log_event ${LOG_LEVEL_TRACE} "$@"
 }
 
@@ -166,8 +172,6 @@ function log_trace() {
 # @arg $@ any The message to display.
 #
 function log_panic() {
-    emulate -L zsh
-
     local -i exit_code=${1}
     shift
 
@@ -187,8 +191,6 @@ function log_panic() {
 # @arg $@ any The message to display.
 #
 function log_event() {
-    emulate -L zsh
-
     local level=${1}; shift
 
     if [[ ${level} -ge 1 && ${level} -le $(_log_parse_level) ]]; then
@@ -251,8 +253,6 @@ function log_event() {
 # @arg $1 string The name of the scope you are entering.
 #
 function log_scope_enter() {
-    emulate -L zsh
-
     local symbol=$(_log_scope_match_symbol "${1}")
 
     if [[ -n "${symbol}" ]]; then
@@ -275,8 +275,6 @@ function log_scope_enter() {
 # @arg $2 int optional exit status to log.
 #
 function log_scope_exit() {
-    emulate -L zsh
-
     local symbol=$(_log_scope_match_symbol "${1}")
     local -i exit_status="${2:-0}"
 
@@ -336,8 +334,6 @@ function log_scope_exit() {
 # @stdout formatted log event
 #
 function log_formatter_default() {
-    emulate -L zsh
-    
     local caller="${1}"
     local timestamp="${2}"
     local scopes="${3}"
@@ -383,8 +379,6 @@ function log_formatter_default() {
 # @stdout formatted log event
 #
 function log_formatter_csv() {
-    emulate -L zsh
-    
     local caller="${1}"
     local timestamp="${2}"
     local scopes="${3}"
@@ -430,8 +424,6 @@ function log_formatter_csv() {
 # @stdout formatted log event
 #
 function log_formatter_friendly() {
-    emulate -L zsh
-    
     local caller="${1}"
     local timestamp="${2}"
     local scopes="${3}"
@@ -500,8 +492,6 @@ function log_formatter_friendly() {
 # @stdout formatted log event
 #
 function log_formatter_jsonl() {
-    emulate -L zsh
-    
     local caller="${1}"
     local timestamp="${2}"
     local scopes="${3}"
@@ -666,8 +656,6 @@ function _log_shlog_current_config() {
 }
 
 function _zplugins_log_module_init() {
-    emulate -L zsh
-
     # Level Indices:    1        2     3       4    5     6
     LOG_CONFIG[_NAMES]="off  critical error warning info debug trace"
     LOG_CONFIG[_COLORS]="0   31;1     91    33      32   30    0;2"
@@ -688,8 +676,6 @@ function _zplugins_log_module_init() {
 # @internal
 #
 function _zplugins_log_module_unload() {
-    emulate -L zsh
-
     typeset +r LOG_LEVEL_OFF
     unset LOG_LEVEL_OFF
     typeset +r LOG_LEVEL_CRITICAL
@@ -745,8 +731,6 @@ _log_parse_level() {
 # @internal
 #
 function _log_scope_match_symbol() {
-    emulate -L zsh
-
     local symbol_re='(^[a-zA-Z][a-zA-Z0-9_-]+)'
     if [[ $1 =~ $symbol_re ]]; then
         if [[ -n "${BASH_VERSION}" ]]; then
@@ -766,8 +750,6 @@ function _log_scope_match_symbol() {
 # @internal
 #
 function _log_scopes_display() {
-    emulate -L zsh
-
     printf '%s' "${LOG_CONFIG[_SCOPES]// /::}"
 }
 
@@ -775,8 +757,6 @@ function _log_scopes_display() {
 # @internal
 #
 function _log_scopes_push() {
-    emulate -L zsh
-
     local scope="${1}"
     if [[ -z "${LOG_CONFIG[_SCOPES]}" ]]; then
         LOG_CONFIG[_SCOPES]="${scope}"
@@ -789,8 +769,6 @@ function _log_scopes_push() {
 # @internal
 #
 function _log_scopes_pop() {
-    emulate -L zsh
-
     if [[ -n "${ZSH_VERSION}" ]]; then
         IFS=' ' read -r -A scopes <<< "${LOG_CONFIG[_SCOPES]}"
     else
@@ -808,8 +786,6 @@ function _log_scopes_pop() {
 # @internal
 #
 function _event_level_color() {
-    emulate -L zsh
-
     if [[ -n "${ZSH_VERSION}" ]]; then
         IFS=' ' read -r -A colors <<< "${LOG_CONFIG[_COLORS]}"
     else
@@ -822,8 +798,6 @@ function _event_level_color() {
 # @internal
 #
 function _event_level_icon() {
-    emulate -L zsh
-
     if [[ -n "${ZSH_VERSION}" ]]; then
         IFS=' ' read -r -A icons <<< "${LOG_CONFIG[_ICONS]}"
     else
@@ -836,8 +810,6 @@ function _event_level_icon() {
 # @internal
 #
 function _event_level_name() {
-    emulate -L zsh
-
     if [[ -n "${ZSH_VERSION}" ]]; then
         IFS=' ' read -r -A names <<< "${LOG_CONFIG[_NAMES]}"
     else
@@ -850,8 +822,6 @@ function _event_level_name() {
 # @internal
 #
 function _color_muted() {
-    emulate -L zsh
-
     _ansi_display_attrs 2
 }
 
@@ -860,8 +830,6 @@ function _color_muted() {
 # @internal
 #
 function _color_reset() {
-    emulate -L zsh
-
     _ansi_display_attrs 0
 }
 
@@ -871,8 +839,6 @@ function _color_reset() {
 # @arg $@ int ANSI numeric arguments, joined with ';'.
 #
 function _ansi_display_attrs() {
-    emulate -L zsh
-
     if [[ "${LOG_NOCOLOR}" == "0" ]]; then
         local IFS=";"
         printf '\033[%sm' "$*"

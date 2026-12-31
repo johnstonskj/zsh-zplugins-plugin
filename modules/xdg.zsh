@@ -37,8 +37,6 @@ typeset -gi EC_NOT_FOUND_ERROR
 # @exitcode 1 if the cache directory *does not* exist.
 #
 function xdg_cache_exists_for() {
-    emulate -L zsh
-
     local package="${1}"
     [[ -d $(xdg_cache_for "${package}") ]]
 }
@@ -55,8 +53,6 @@ zplugins_remember_fn zplugins xdg_cache_exists_for
 # @exitcode 1 if the cache directory *does not* exist.
 #
 function xdg_config_exists_for() {
-    emulate -L zsh
-
     local package="${1}"
     [[ -d $(xdg_config_for "${package}") ]]
 }
@@ -73,8 +69,6 @@ zplugins_remember_fn zplugins xdg_config_exists_for
 # @exitcode 1 if the cache directory *does not* exist.
 #
 function xdg_data_exists_for() {
-    emulate -L zsh
-
     local package="${1}"
     [[ -d $(xdg_data_for "${package}") ]]
 }
@@ -91,8 +85,6 @@ zplugins_remember_fn zplugins xdg_data_exists_for
 # @exitcode 1 if the cache directory *does not* exist.
 #
 function xdg_runtime_exists_for() {
-    emulate -L zsh
-
     local package="${1}"
     [[ -d $(xdg_runtime_for "${package}") ]]
 }
@@ -109,8 +101,6 @@ zplugins_remember_fn zplugins xdg_runtime_exists_for
 # @exitcode 1 if the cache directory *does not* exist.
 #
 function xdg_state_exists_for() {
-    emulate -L zsh
-
     local package="${1}"
     [[ -d $(xdg_state_for "${package}") ]]
 }
@@ -132,8 +122,6 @@ zplugins_remember_fn zplugins xdg_state_exists_for
 # @stdout The resulting path.
 #
 function xdg_cache_for() {
-    emulate -L zsh
-
     local package="${1}"
     local create_if_not_exists="${2}"
     local package_path="${XDG_CACHE_HOME:-${HOME}/.cache}/${package}"
@@ -157,8 +145,6 @@ zplugins_remember_fn zplugins xdg_cache_for
 # @stdout The resulting path.
 #
 function xdg_config_for() {
-    emulate -L zsh
-
     local package="${1}"
     local create_if_not_exists="${2}"
     local package_path="${XDG_CONFIG_HOME:-${HOME}/.config}/${package}"
@@ -182,8 +168,6 @@ zplugins_remember_fn zplugins xdg_config_for
 # @stdout The resulting path.
 #
 function xdg_data_for() {
-    emulate -L zsh
-
     local package="${1}"
     local create_if_not_exists="${2}"
     local package_path="${XDG_DATA_HOME:-${HOME}/.local/share}/${package}"
@@ -207,8 +191,6 @@ zplugins_remember_fn zplugins xdg_data_for
 # @stdout The resulting path.
 #
 function xdg_runtime_for() {
-    emulate -L zsh
-
     local package="${1}"
     local create_if_not_exists="${2}"
     local package_path="${XDG_RUNTIME_HOME:-/var}/${package}"
@@ -232,8 +214,6 @@ zplugins_remember_fn zplugins xdg_runtime_for
 # @stdout The resulting path.
 #
 function xdg_state_for() {
-    emulate -L zsh
-
     local package="${1}"
     local create_if_not_exists="${2}"
     local package_path="${XDG_STATE_HOME:-${HOME}/.local/state}/${package}"
@@ -265,8 +245,6 @@ zplugins_remember_fn zplugins xdg_state_for
 # @exitcode 5 No directory found (`EC_NOT_FOUND_ERROR`).
 #
 function xdg_find_config_for() {
-    emulate -L zsh
-        
     local package="${1}"
     local -a config_dirs
     IFS=':' read -r -A config_dirs <<< "${XDG_CONFIG_DIRS}"
@@ -298,8 +276,6 @@ zplugins_remember_fn zplugins xdg_find_config_for
 # @exitcode 5 No directory found (`EC_NOT_FOUND_ERROR`).
 #
 function xdg_find_data_for() {
-    emulate -L zsh
-        
     local package="${1}"
     local -a config_dirs
     IFS=':' read -r -A config_dirs <<< "${XDG_DATA_DIRS}"
@@ -330,8 +306,6 @@ zplugins_remember_fn zplugins xdg_find_data_for
 # @internal
 #
 function _zplugins_xdg_module_init() {
-    emulate -L zsh
-
     load_and_export() {
         local file_name="${1}"
         while IFS= read -r line; do
@@ -426,8 +400,6 @@ zplugins_remember_fn zplugins _zplugins_xdg_module_init
 # @internal
 #
 function _zplugins_xdg_module_unload() {
-    emulate -L zsh
-
     zplugins_envvar_restore xdg XDG_CONFIG_HOME
     if [[ ! -s ${XDG_CONFIG_HOME}/base-dirs.dirs ]]; then
         zplugins_envvar_restore xdg XDG_CACHE_HOME

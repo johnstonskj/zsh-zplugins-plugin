@@ -66,8 +66,6 @@ ZPLUGINS[_CONTEXT]="${ZPLUGINS[_PLUGINS_CTX]}:zplugins"
 #   echo $(zplugins_plugin_context hello)    # => :zplugins:plugins:hello
 #
 zplugins_plugin_context() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
 
     printf '%s:%s' ${ZPLUGINS[_PLUGINS_CTX]} ${plugin_name}
@@ -83,8 +81,6 @@ zplugins_remember_fn zplugins zplugins_plugin_context
 # @stdout The complete context data for the named plugin.
 #
 zplugins_plugin_context_data() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local plugin_context=$(zplugins_plugin_context ${plugin_name})
 

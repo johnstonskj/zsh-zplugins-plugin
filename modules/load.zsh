@@ -179,8 +179,6 @@ zplugins_remember_fn zplugins zplugins_plugin_load
 # @see [zplugins_remove_from_fpath](paths.md#zpluginsremovefrom_path)
 #
 zplugins_plugin_unload() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local plugin_data plugin_list dir_list dir
 
@@ -251,8 +249,6 @@ zplugins_remember_fn zplugins zplugins_unload
 # @see zplugins_is_loaded
 #
 zplugins_is_loaded() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
 
     if [[ "${ZPLUGINS[_LOADED]}" == *" ${plugin_name} "* ]]; then
@@ -280,8 +276,6 @@ zplugins_remember_fn zplugins zplugins_is_loaded
 # @see zplugins_is_loaded
 #
 zplugins_loaded_plugin_names() {
-    builtin emulate -L zsh
-
     if [[ "${ZPLUGINS[_LOADED]}" == " " ]]; then
         printf ' '
     else
@@ -460,8 +454,6 @@ zplugins_remember_fn zplugins _zplugins_load_all_inner
 # @exitcode 2 Plugin _init function error
 #
 _zplugins_plugin_setup() {
-    builtin emulate -L zsh
-
     local plugin_name="${1}"
     local plugin_path="${2}"
     local plugin_dir="${plugin_path:h}"
