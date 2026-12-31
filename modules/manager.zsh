@@ -44,10 +44,9 @@ _zplugins_manager_actual_init() {
     fi
 
     # 3. Load self as a plugin
+    zplugins_metrics_start_timer plugins zplugins
     _zplugins_plugin_setup zplugins "${ZPLUGINS[_PATH]}"
-
-    # 4. Load all bootstrap plugins.
-    _zplugins_load_all_from zplugins_bootstrap
+    zplugins_metrics_stop_timer plugins zplugins
 
     # shellcheck disable=SC2086
     return ${EC_SUCCESS}

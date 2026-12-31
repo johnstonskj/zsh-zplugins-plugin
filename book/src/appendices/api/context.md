@@ -42,7 +42,7 @@ for a specific plugin's context data.
 #### Example
 
 ```bash
-echo $(zplugins_plugin_context hello)
+echo $(zplugins_plugin_context hello)    # => :zplugins:plugins:hello
 ```
 
 #### Arguments

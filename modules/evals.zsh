@@ -125,6 +125,7 @@ zplugins_deferred_eval_for_all_plugins() {
 for plugin in $(zplugins_loaded_plugin_names) ; do
     local eval_expr="\$(zplugins_deferred_eval_for_plugin \${plugin})"
     if [[ -n "\${eval_expr}" ]]; then
+        zplugins_metrics_start_timer plugin-eval \${plugin}
         _zplugins_log_info \${plugin} "running deferred evaluation expression '\${eval_expr}'"
         local -a eval_cmd=(\${=eval_expr})
         local output=\$(\${eval_cmd[@]})
@@ -134,6 +135,7 @@ for plugin in $(zplugins_loaded_plugin_names) ; do
         else
             _zplugins_log_error \${plugin} "deferred evaluation failed; command: \${eval_expr}, errno: \$errno, output: ${output}"
         fi
+        zplugins_metrics_stop_timer plugin-eval \${plugin}
     fi
 done
 EOF

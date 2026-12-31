@@ -171,7 +171,7 @@ zplugins_remember_fn zplugins _zplugins_remote_git
 #
 # Called by the plugin manager to unload and unset any global state.
 #
-_zplugins_remote_module_unload() {
+_zplugins_remotes_module_unload() {
     typeset +r SC_UP_TO_DATE
     unset SC_UP_TO_DATE
     typeset +r SC_LOCAL_IS_BEHIND

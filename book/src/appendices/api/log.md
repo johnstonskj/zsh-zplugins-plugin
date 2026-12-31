@@ -1,85 +1,277 @@
-# Module log
+# # @name: Module shlog
 
-Simple logging capability to avoid dependencies.
+# @brief: Logging utility functions for shell scripts.
 
 ## Overview
 
-This module has **no** public interface, it is intended only to be called by
-other modules. Other modules should depend on the `zsh-shlog`plugin` for more
-full-featured logging. *shlog* is also by default a bootstrap plugin so it
-should be available immediately for plugins to utilize.
+A relatively complete shell logging facility.
 
 ### Variables
 
-* **`ZPLUGINS_LOG`**: TBD
-* **`ZPLUGINS_LOG_FILE`**: TBD
+* `LOG_NOCOLOR`: Colorize output; default is `0`.
+* `LOG_LEVEL`: The log level filter; default is `LOG_LEVEL_OFF`.
+* `LOG_FORMATTER`: The event formatter function; default is `log_formatter_default`.
 
 ## Index
 
-* [_zplugins_log_error](#zpluginslogerror)
-* [_zplugins_log_warning](#zpluginslogwarning)
-* [_zplugins_log_info](#zpluginsloginfo)
-* [_zplugins_log_debug](#zpluginslogdebug)
-* [_zplugins_log_trace](#zpluginslogtrace)
-* [_zplugins_logfmt_array](#zpluginslogfmtarray)
-* [_zplugins_logfmt_assoc_array](#zpluginslogfmtassocarray)
+* [log_critical](#logcritical)
+* [log_error](#logerror)
+* [log_warning](#logwarning)
+* [log_info](#loginfo)
+* [log_debug](#logdebug)
+* [log_trace](#logtrace)
+* [log_panic](#logpanic)
+* [log_event](#logevent)
+* [log_scope_enter](#logscopeenter)
+* [log_scope_exit](#logscopeexit)
+* [log_formatter_default](#logformatterdefault)
+* [log_formatter_csv](#logformattercsv)
+* [log_formatter_friendly](#logformatterfriendly)
+* [log_formatter_jsonl](#logformatterjsonl)
+* [log_format_array](#logformatarray)
+* [log_format_assoc_array](#logformatassocarray)
 
-## Plugin-Public Functions
+## Logging Events
 
-These are all **internal** functions used across the zplugin plugin, they should **not** be used
-by any other plugin.
+These are client assignable, they need to be stand-alone to allow for customization.
 
-### _zplugins_log_error
+### log_critical
 
-Log a message, at level `_ZPLOG_LEVEL_ERROR`, on behalf of the plugin named `${1}`, with the
-provided message.
-
-#### Arguments
-
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
-
-### _zplugins_log_warning
-
-Log a message, at level `_ZPLOG_LEVEL_WARNING`, on behalf of the plugin named `${1}`, with the
-provided message.
+Log the provided message as an event with the level `LOG_LEVEL_CRITICAL`.
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **...** (any): The message to display.
 
-### _zplugins_log_info
+### log_error
 
-Log a message, at level `_ZPLOG_LEVEL_INFO`, on behalf of the plugin named `${1}`, with the
-provided message.
+Log the provided message as an event with the level `LOG_LEVEL_ERROR`.
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **...** (any): The message to display.
 
-### _zplugins_log_debug
+### log_warning
 
-Log a message, at level `_ZPLOG_LEVEL_DEBUG`, on behalf of the plugin named `${1}`, with the
-provided message.
+Log the provided message as an event with the level `LOG_LEVEL_WARNING`.
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **...** (any): The message to display.
 
-### _zplugins_log_trace
+### log_info
 
-Log a message, at level `_ZPLOG_LEVEL_TRACE`, on behalf of the plugin named `${1}`, with the
-provided message.
+Log the provided message as an event with the level `v`.
 
 #### Arguments
 
-* **$1** (string): The source plugin's name
-* **...** (any): The content of the log message
+* **...** (any): The message to display.
 
-### _zplugins_logfmt_array
+### log_debug
+
+Log the provided message as an event with the level `LOG_LEVEL_DEBUG`.
+
+#### Arguments
+
+* **...** (any): The message to display.
+
+### log_trace
+
+Log the provided message as an event with the level `LOG_LEVEL_TRACE`.
+
+#### Arguments
+
+* **...** (any): The message to display.
+
+### log_panic
+
+Log the provided message as an event with the level `LOG_LEVEL_CRITICAL` and exit the
+program with the exit code provided.
+
+#### Arguments
+
+* **$1** (int): The exit code to use when exiting.
+* **...** (any): The message to display.
+
+### log_event
+
+Log an event with the level and message provided. This function will enrich the event
+with additional properties before calling the currently assigned formatter function in
+the environment variable `LOG_FORMATTER`.
+
+#### Arguments
+
+* **$1** (level): The log level for this event.
+* **...** (any): The message to display.
+
+## Log Scopes
+
+These functions manage a nested set of log scopes -- names that allow a hierarchical grouping of
+log messages.
+
+### log_scope_enter
+
+TBD
+
+#### Example
+
+```bash
+log_scope_enter something
+log_info "Doing somegthing..."
+log_scope_exit something
+```
+
+#### Arguments
+
+* **$1** (string): The name of the scope you are entering.
+
+### log_scope_exit
+
+#### Example
+
+```bash
+log_scope_enter something
+log_info "Doing somegthing..."
+log_scope_exit something
+```
+
+#### Arguments
+
+* **$1** (string): The name of the scope you are entering.
+* **$2** (int): optional exit status to log.
+
+## Log Formatters
+
+Each log event generated by `log_event` is enriched with a set of additional information and then
+passed to a *formatter*. A formatter takes 7+ arguments, as shown below
+
+| #  | Name       | Type   | Description                                  |
+| -- | ---------- | ------ | -------------------------------------------- |
+| 1  | caller     | string | The name of the calling function.            |
+| 2  | timestamp  | string | The time of the event.                       |
+| 3  | scopes     | string | A `':'` delimited stack of scopes names.     |
+| 4  | level      | int    | The log level.                               |
+| 5  | level_name | string | The log level's name.                        |
+| 6  | level_icon | string | The log level's icon.                        |
+| 7+ | message    | any    | Combined to generate the log message.        |
+
+The current formatter function is set in the environment variable `LOG_FORMATTER`.
+
+### log_formatter_default
+
+TBD
+
+#### Output
+
+```text
+datetime scopes [level_name] caller level_icon message
+```
+
+#### Arguments
+
+* **$1** (string): caller
+* **$2** (string): timestamp
+* **$3** (string): delimited stack of scopes
+* **$4** (int): log level
+* **$5** (string): log level name
+* **$6** (string): log level icon
+* **...** (any): message
+
+#### Output on stdout
+
+* formatted log event
+
+### log_formatter_csv
+
+A formatter that prints a very basic log event in a line-oriented CSV form. It does not
+perform any formatting, and drops the icon as redundant. All columns will be emitted,
+even if the argument is empty/not present.
+
+#### Output
+
+```text
+timestamp , scopes , caller , level , level_name , message
+```
+
+#### Arguments
+
+* **$1** (string): caller
+* **$2** (string): timestamp
+* **$3** (string): delimited stack of scopes
+* **$4** (int): log level
+* **$5** (string): log level name
+* **$6** (string): log level icon
+* **...** (any): message
+
+#### Output on stdout
+
+* formatted log event
+
+### log_formatter_friendly
+
+A human-friendly, but very verbose, format.
+
+#### Output
+
+```test
+├  On datetime (UTC),
+│   ├ the function: caller_fn_name
+│   ├ in the scope: ❱ name1 ❱ name2,
+│   ├ reported an error:
+│   └─┤ 🔥 ... │
+```
+
+#### Arguments
+
+* **$1** (string): caller
+* **$2** (string): timestamp
+* **$3** (string): delimited stack of scopes
+* **$4** (int): log level
+* **$5** (string): log level name
+* **$6** (string): log level icon
+* **...** (any): message
+
+#### Output on stdout
+
+* formatted log event
+
+### log_formatter_jsonl
+
+Format each event as a JSON object.
+
+#### Output
+
+```json
+{
+"timestamp": 9999,
+"caller": "caller_fn_name",
+"scopes": [],
+"level": 1,
+"levelName": "error",
+"levelIcon": "🔥",
+"message": "..."
+}
+````
+
+#### Arguments
+
+* **$1** (string): caller
+* **$2** (string): timestamp
+* **$3** (string): delimited stack of scopes
+* **$4** (int): log level
+* **$5** (string): log level name
+* **$6** (string): log level icon
+* **...** (any): message
+
+#### Output on stdout
+
+* formatted log event
+
+## Format Utilities
+
+Format an array in a manner that it can easily be included in a log message.
+
+### log_format_array
 
 Format an array in a manner that it can easily be included in a log message.
 
@@ -87,7 +279,7 @@ Format an array in a manner that it can easily be included in a log message.
 
 ```bash
 local -a arr=(hello my friend)
-_zplugins_logfmt_array arr      # => ( hello my friend )
+log_format_array arr      # => ( hello my friend )
 ```
 
 #### Arguments
@@ -98,7 +290,7 @@ _zplugins_logfmt_array arr      # => ( hello my friend )
 
 * A *pretty-printed* version of the array.
 
-### _zplugins_logfmt_assoc_array
+### log_format_assoc_array
 
 Format an associative array in a manner that it can easily be included in a log message.
 
@@ -106,7 +298,7 @@ Format an associative array in a manner that it can easily be included in a log 
 
 ```bash
 local -A arr=(hello 1 my 2 friend 3)
-_zplugins_logfmt_assoc_array arr      # => { friend: '3', hello: '1', my: '2' }
+log_format_assoc_array arr      # => { friend: '3', hello: '1', my: '2' }
 ```
 
 #### Arguments

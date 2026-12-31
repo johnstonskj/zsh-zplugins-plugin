@@ -126,29 +126,23 @@ typeset -g ZPLUGINS_PLUGIN_HOME=${ZPLUGINS_PLUGIN_HOME:-${XDG_DATA_HOME:-${HOME}
 #--------------------------------------------------------------------------------------------------
 # A list of all the available modules. Note this array is order dependent.
 typeset -a zplugins_all_modules=(
+    functions
     errors
     booleans
-    functions
+    path_utils
     aliases
     context
     depends
     env
+    xdg
     evals
     fields
+    paths
     load
     manager
-    paths
     profile
     remotes
 )
-
-#--------------------------------------------------------------------------------------------------
-# A list of all the bootstrap plugins. Note this array is order dependent.
-if [[ ! -v zplugins_bootstrap ]]; then
-    typeset -ga zplugins_bootstrap=( shlog paths xdg )
-else
-    typeset -ga zplugins_bootstrap
-fi
 
 #--------------------------------------------------------------------------------------------------
 typeset -g ZPLUGINS_ONLY_MODULES=${ZPLUGINS_ONLY_MODULES:-}
@@ -164,10 +158,22 @@ fi
 ###################################################################################################
 # Private Functions
 
-_zplugins_manager_load_modules() {
+#
+# @internal
+#
+function _zplugins_manager_load_modules() {
     builtin emulate -L zsh
+    local -A module_load_metrics
 
-    source "${ZPLUGINS[_MODULE_PATH]}/log.zsh"
+    source "${ZPLUGINS[_MODULE_PATH]}/metrics.zsh" && _zplugins_metrics_module_init
+
+    zplugins_metrics_start_timer modules log
+    source "${ZPLUGINS[_MODULE_PATH]}/log.zsh" && _zplugins_log_module_init
+    zplugins_metrics_stop_timer modules log
+
+    zplugins_metrics_start_timer modules zps_log
+    source "${ZPLUGINS[_MODULE_PATH]}/zps_log.zsh"
+    zplugins_metrics_stop_timer modules zps_log
 
     if [[ -z "${ZPLUGINS_ONLY_MODULES}" ]]; then
         local -a zplugins_only=()
@@ -178,7 +184,29 @@ _zplugins_manager_load_modules() {
     for module in ${zplugins_all_modules[@]}; do
         if [[ ${#zplugins_only} -eq 0 || ${zplugins_only[(ie)${module}]} -le ${#zplugins_only} ]]; then
             _zplugins_log_trace zplugins "loading module: ${module}.zsh from ${ZPLUGINS[_MODULE_PATH]}"
+            zplugins_metrics_start_timer modules ${module}
             source "${ZPLUGINS[_MODULE_PATH]}/${module}.zsh"
+            local module_init_fn="_zplugins_${module}_module_init"
+            if (( $+functions[${module_init_fn}] )); then
+                eval "${module_init_fn}"
+            fi
+            zplugins_metrics_stop_timer modules ${module}
+        fi
+    done
+
+    return ${EC_SUCCESS}
+}
+
+#
+# @internal
+#
+function _zplugins_manager_unload_modules() {
+    builtin emulate -L zsh
+
+    for module in ${zplugins_all_modules[@]}; do
+        local module_unload_fn="_zplugins_${module}_module_unload"
+        if (( $+functions[${module_unload_fn}] )); then
+            eval "${module_unload_fn}"
         fi
     done
 
@@ -188,25 +216,19 @@ _zplugins_manager_load_modules() {
 ###################################################################################################
 # Plugin lifecycle
 
-zplugins_manager_init() {
+function zplugins_manager_init() {
     builtin emulate -L zsh
 
     return ${EC_SUCCESS}
 }
 
-zplugins_manager_unload() {
+function zplugins_manager_unload() {
     builtin emulate -L zsh
 
     _zplugins_log_trace zplugins "remove the plugin's global state variable"
     unset ZPLUGINS
 
-    if (( $+functions[_zplugins_remotes_module_unload] )); then
-        _zplugins_remotes_module_unload
-    fi
-
-    if (( $+functions[_zplugins_error_module_unload] )); then
-        _zplugins_error_module_unload
-    fi
+    _zplugins_manager_unload_modules
 
     return ${EC_SUCCESS}
 }
@@ -214,3 +236,6 @@ zplugins_manager_unload() {
 _zplugins_manager_load_modules
 _zplugins_manager_actual_init
 _zplugins_profile_discovery
+
+export ZSH_CACHE_HOME=$(xdg_cache_for zsh create)
+export ZSH_STATE_HOME=$(xdg_state_for zsh create)

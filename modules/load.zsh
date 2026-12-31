@@ -126,6 +126,7 @@ zplugins_plugin_load() {
         return 1
     fi
 
+    zplugins_metrics_start_timer plugins ${plugin_name}
     if [[ -f "${plugin_path}" ]]; then
         if ! zplugins_is_loaded ${plugin_name}; then
             if ! source "${plugin_path}"; then
@@ -140,9 +141,11 @@ zplugins_plugin_load() {
             _zplugins_log_warning zplugins "plugin '${plugin_name}' already loaded, cannot reload; loaded: $(zplugins_loaded_plugin_names)"
         fi
 
+        zplugins_metrics_stop_timer plugins ${plugin_name}
         return 0
     else
         _zplugins_log_error zplugins "plugin path '${plugin_path}' is not a loadable file."
+        zplugins_metrics_stop_timer plugins ${plugin_name}
         return 2
     fi
 }
@@ -311,37 +314,6 @@ _zplugins_load_all_from() {
     return $?
 }
 zplugins_remember_fn zplugins _zplugins_load_all_from
-
-# @internal
-#
-# @description
-#
-# Load all the plugins required for initial execution of the plugin manager. These plugins are
-# defined in the global array `ZPLUGINS_BOOTSTRAP_PLUGINS`.
-#
-# @noargs
-#
-_zplugins_load_bootstrap_plugins() {
-    _zplugins_log_info zplugins "loading plugins required to bootstrap .zshenv"
-
-    local plugin_name plugin_path
-    local -a plugin_list
-
-    for plugin_name in ${ZPLUGINS_BOOTSTRAP_PLUGINS[@]}; do
-        if ! zplugins_is_loaded ${plugin}; then
-            plugin_path=$(_zplugins_find_load_path ${plugin_name})
-            if [[ $? -eq 0 ]]; then
-                plugin_list+=( "${plugin_name}=${plugin_path}" )
-            else
-                _zplugins_log_error ${plugin_name} "could not find path for plugin named '${plugin_name}'"
-            fi
-        fi
-    done
-
-    _zplugins_load_all_inner "${plugin_list[*]}"
-    return $?
-}
-zplugins_remember_fn zplugins _zplugins_load_bootstrap_plugins
 
 #
 # @internal
